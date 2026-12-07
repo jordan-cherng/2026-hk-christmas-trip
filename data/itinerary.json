@@ -1,0 +1,270 @@
+{
+  "trip_name": "2026 香港聖誕 4 天 3 夜美食與健行之旅",
+  "dates": "2026-12-24 to 2026-12-27",
+  "base_hotel": {
+    "name": "香港JW萬豪酒店 (JW Marriott Hotel Hong Kong)",
+    "address": "金鐘道88號太古廣場 (Pacific Place, 88 Queensway, Admiralty)",
+    "mrt_station": "金鐘站 (Admiralty Station, F 出口直通太古廣場)",
+    "check_in": "2026-12-24 15:00",
+    "check_out": "2026-12-27 12:00",
+    "booking_ref": "53,534 Points (Larger Guest room, 2 Double)",
+    "lat": 22.2775,
+    "lng": 114.1662
+  },
+  "flights": {
+    "departure": {
+      "airline": "香港航空 (Hong Kong Airlines)",
+      "flight_no": "HX 263",
+      "from": "TPE 16:30",
+      "to": "HKG 18:40",
+      "date": "2026-12-24",
+      "note": "抵達赤鱲角機場，出關約 19:30"
+    },
+    "return": {
+      "airline": "香港航空 (Hong Kong Airlines)",
+      "flight_no": "HX 260",
+      "from": "HKG 16:30",
+      "to": "TPE 18:20",
+      "date": "2026-12-27",
+      "note": "香港站市區預辦登機／行李托運，14:00 搭機場快綫直達"
+    }
+  },
+  "confirmed_reservations": [
+    {
+      "venue": "萬豪金殿 (Man Ho Chinese Restaurant)",
+      "award": "米其林一星粵菜",
+      "datetime": "2026-12-25 18:00–20:30",
+      "location": "香港JW萬豪酒店 3 樓",
+      "party_size": "4 位",
+      "booking_ref": "HKGDT-5MK4AFPMWE7E"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "book-yardbird",
+      "task": "搶訂 Yardbird 上環 12/24 平安夜晚餐",
+      "trigger_time": "2026-12-09 23:50 (12/10 00:00 放位)",
+      "trigger_iso": "2026-12-09T23:50:00+08:00",
+      "release_iso": "2026-12-10T00:00:00+08:00",
+      "platform": "Tock",
+      "booking_url": "https://www.exploretock.com/yardbirdhongkong",
+      "note": "現已開放提前 14 天於 00:00 (UTC+8) 線上訂位（1–8 人，保留 15 分鐘，限時 90 分鐘），亦保留現場 Walk-in；12/25 公休、12/24 正常營業",
+      "must_order": ["本地三黃雞炭火串燒", "KFC 炸雞天婦羅", "甜玉米天婦羅", "特調調酒"]
+    },
+    {
+      "id": "book-bigjj",
+      "task": "搶訂珍姐海鮮火鍋 12/26 晚市",
+      "trigger_time": "2026-12-11 23:50 (12/12 00:00 放位)",
+      "trigger_iso": "2026-12-11T23:50:00+08:00",
+      "release_iso": "2026-12-12T00:00:00+08:00",
+      "platform": "inline",
+      "booking_url": "https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk",
+      "deposit": "HK$500/位",
+      "must_order": ["胡椒豬骨蜆煲", "鮮切本地黃牛(封門柳/扇牯牛)", "時令海鮮拼盤"]
+    },
+    {
+      "id": "order-palmier",
+      "task": "帝苑餅店蝴蝶酥線上預購",
+      "target_location": "中環 ifc mall 1樓專櫃 (Kiosk LA7)",
+      "pickup_date": "2026-12-25 下午"
+    },
+    {
+      "id": "confirm-inbody",
+      "task": "InBody H30 庫存與自取確認",
+      "target_location": "豐澤萬邦行店 (中環皇后大道中33號地下)",
+      "spec_model": "InBody Dial H30NWi"
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-24",
+      "weekday": "週四",
+      "label": "Day 1 · 12/24 (四)",
+      "theme": "平安夜抵港 · 上環炭火串燒與蘇豪夜色",
+      "weather_hint": "15°C – 20°C 乾爽微涼",
+      "items": [
+        {
+          "time": "16:30–18:40",
+          "title": "航班 TPE ➔ HKG (HX 263)",
+          "category": "交通",
+          "category_type": "transit",
+          "details": "搭乘香港航空 HX 263 抵達香港赤鱲角國際機場，預計辦理入境與提領行李出關約 19:30。"
+        },
+        {
+          "time": "19:30–20:15",
+          "title": "機場快綫 ➔ 金鐘 JW萬豪酒店",
+          "category": "交通/住宿",
+          "category_type": "hotel",
+          "map_id": "man-ho",
+          "details": "搭乘機場快綫（約 24 分鐘）至香港站，轉乘港鐵一站或計程車直達金鐘太古廣場 JW 萬豪酒店辦理 Check-in。"
+        },
+        {
+          "time": "20:45–22:30",
+          "title": "晚餐：Yardbird（上環）",
+          "category": "美食",
+          "category_type": "food",
+          "map_id": "yardbird",
+          "details": "米其林一星現代日式串燒居酒屋：炭火本地三黃雞串燒、炸雞天婦羅、甜玉米天婦羅與特調調酒。可於 12/09 23:50 透過 Tock 搶訂 14 天前線上席位，或晚間 20:45 避開首輪尖峰現場候位。"
+        },
+        {
+          "time": "22:30–23:30",
+          "title": "漫步上環／蘇豪區夜景",
+          "category": "散步",
+          "category_type": "culture",
+          "map_id": "tai-kwun",
+          "details": "沿荷李活道與蘇豪區感受平安夜街區節慶燈飾氛圍，隨後搭乘雙層叮叮車或計程車輕鬆返回金鐘飯店。"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-25",
+      "weekday": "週五",
+      "label": "Day 2 · 12/25 (五)",
+      "theme": "聖誕老香港茶室 · 古蹟巡禮、順路採買與金殿星級晚宴",
+      "weather_hint": "15°C – 20°C 適合步行",
+      "items": [
+        {
+          "time": "08:30–10:30",
+          "title": "早餐：陸羽茶室（中環）",
+          "category": "美食/老街",
+          "category_type": "culture",
+          "map_id": "luk-yu",
+          "details": "士丹利街老字號名茶室，品嚐古法滑雞球大包、豬肝燒賣、杏仁茶，沉浸於殖民時期木作吊扇與彩色玻璃懷舊歷史氛圍。"
+        },
+        {
+          "time": "10:30–13:00",
+          "title": "中環半山扶手電梯 ➔ 大館 (Tai Kwun) ➔ 文武廟",
+          "category": "歷史文化",
+          "category_type": "culture",
+          "map_id": "tai-kwun",
+          "details": "搭乘半山自動扶手電梯上行，探索前中區警署、中央裁判司署與域多利監獄古蹟群【大館】，再沿荷李活道、摩羅上街古董街漫步至香火鼎盛的【文武廟】（可順遊 PMQ 元創方）。"
+        },
+        {
+          "time": "13:00–14:30",
+          "title": "午餐：一樂燒鵝 或 鏞記酒家",
+          "category": "美食",
+          "category_type": "food",
+          "map_id": "yat-lok",
+          "details": "下午無休全天營業；一樂燒鵝（士丹利街）主打米其林一星脆皮燒鵝瀨粉，鏞記酒家（威靈頓街）則以炭燒燒鵝與蜜汁叉燒聞名，座位寬敞舒適。"
+        },
+        {
+          "time": "14:30–16:30",
+          "title": "中上環順路採買動線（不走回頭路）",
+          "category": "購物",
+          "category_type": "shopping",
+          "map_id": "on-kee",
+          "details": "節點 1：上環急庇利街【安記海味總店】➔ 步行 10–12 分鐘 ➔ 節點 2：皇后大道中【豐澤萬邦行店 取 InBody H30NWi】➔ 行人天橋天網 5–8 分鐘 ➔ 節點 3：ifc mall 1F Kiosk LA7【帝苑餅店蝴蝶酥】。"
+        },
+        {
+          "time": "16:30–17:30",
+          "title": "回 JW 萬豪酒店放戰利品 ➔ 香港公園漫步",
+          "category": "休閒",
+          "category_type": "hike",
+          "map_id": "hk-park",
+          "details": "自香港站搭港鐵 1 站（或計程車約 HK$35）回金鐘將 InBody 與伴手禮重物放回房間，就近漫步飯店後方香港公園尤德觀鳥園、流水溫室，回房更衣整備。"
+        },
+        {
+          "time": "18:00–20:30",
+          "title": "晚餐：萬豪金殿（已確認訂位）",
+          "category": "米其林美食",
+          "category_type": "food",
+          "map_id": "man-ho",
+          "badge_confirmed": "HKGDT-5MK4AFPMWE7E",
+          "details": "JW 萬豪酒店 3 樓米其林一星粵菜，4 位聖誕晚宴（預訂號：HKGDT-5MK4AFPMWE7E）。電梯直達免奔波。"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-12-26",
+      "weekday": "週六",
+      "label": "Day 3 · 12/26 (六)",
+      "theme": "港島山海稜線健行 · 西環維港日落與珍姐打邊爐",
+      "weather_hint": "14°C – 19°C 郊野海風清朗",
+      "items": [
+        {
+          "time": "08:30–13:00",
+          "title": "健行活動：港島經典山海徑（雙方案彈性切換）",
+          "category": "自然運動",
+          "category_type": "hike",
+          "map_id": "dragons-back",
+          "details": "【方案 A 首選：龍脊遠足徑】金鐘站搭港鐵至筲箕灣站 A3 出口轉 9 號巴士至「土地灣」登山口，全長 8.5km（約 2.5–3 小時），飽覽石澳、大浪灣壯麗山海稜線。\n【方案 B 市區備案：寶雲道健身徑】飯店後方出發，全長約 3km 平坦無階梯，俯瞰灣仔與中環摩天天際線（約 1 小時）。"
+        },
+        {
+          "time": "13:00–14:30",
+          "title": "午餐：石澳海濱小館 或 筲箕灣街坊燒味粉麵",
+          "category": "美食",
+          "category_type": "food",
+          "map_id": "shek-o",
+          "details": "龍脊終點大浪灣可搭車或步行至石澳海灘放鬆用餐，或搭 9 號巴士／紅色小巴／Uber 返回筲箕灣品嚐安利魚蛋粉麵等道地街坊美食。"
+        },
+        {
+          "time": "15:30–17:30",
+          "title": "堅尼地城【卑路乍灣海濱長廊】",
+          "category": "日落景觀",
+          "category_type": "culture",
+          "map_id": "kennedy-town",
+          "details": "午後搭乘雙層叮叮車橫跨港島至西端終點堅尼地城，漫步卑路乍灣海旁與新海旁街角，欣賞冬季無遮蔽維多利亞港金色夕陽日落（日落約 17:45）。"
+        },
+        {
+          "time": "18:00 或 20:30",
+          "title": "晚餐：珍姐海鮮火鍋飯店（BIG JJ Seafood）",
+          "category": "美食",
+          "category_type": "food",
+          "map_id": "big-jj",
+          "details": "中環遮打道 10 號太子大廈地庫超高人氣港式火鍋（12/11 23:50 於 inline 搶訂）。必點：胡椒豬骨蜆煲、鮮切本地黃牛（封門柳／扇牯牛）、時令海鮮拼盤。"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2026-12-27",
+      "weekday": "週日",
+      "label": "Day 4 · 12/27 (日)",
+      "theme": "北角叮叮穿市集 · 香港站預辦登機與壓軸粵點",
+      "weather_hint": "15°C – 20°C 悠閒返程",
+      "items": [
+        {
+          "time": "09:00–11:00",
+          "title": "北角【春秧街】市井漫步",
+          "category": "市井老街",
+          "category_type": "culture",
+          "map_id": "chun-yeung",
+          "details": "體驗雙層叮叮車緩緩穿過春秧街露天傳統市場的經典港島奇景，品嚐北角道地茶餐廳早點、德成號周邊街景與北角利強記雞蛋仔。"
+        },
+        {
+          "time": "11:30–12:00",
+          "title": "JW 萬豪酒店 Check-out & 香港站預辦登機",
+          "category": "住宿",
+          "category_type": "hotel",
+          "map_id": "man-ho",
+          "details": "12:00 前辦理退房，行李可直接拉至中環「香港站」辦理市區預辦登機與大件行李托運，兩手空空輕鬆去吃午餐。"
+        },
+        {
+          "time": "12:30–14:00",
+          "title": "午餐：都爹利會館 或 家全七福酒家",
+          "category": "粵菜點心",
+          "category_type": "food",
+          "map_id": "duddells",
+          "details": "中環都爹利街米其林星級精緻手工點心、脆皮乳豬與蝦餃皇，為 4 天 3 夜港島美食健行之旅畫下圓滿句點。"
+        },
+        {
+          "time": "14:00–14:30",
+          "title": "機場快綫（香港站 ➔ 赤鱲角機場）",
+          "category": "交通",
+          "category_type": "transit",
+          "details": "自香港站搭乘機場快綫，車程約 24 分鐘直達香港國際機場一號客運大樓。"
+        },
+        {
+          "time": "16:30–18:20",
+          "title": "航班 HKG ➔ TPE (HX 260)",
+          "category": "交通",
+          "category_type": "transit",
+          "details": "搭乘香港航空 HX 260 平安返抵桃園國際機場。"
+        }
+      ]
+    }
+  ]
+}

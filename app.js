@@ -1,0 +1,872 @@
+const ITINERARY_DATA = {
+  trip_name: "2026 香港聖誕 4 天 3 夜美食與健行之旅",
+  dates: "2026-12-24 to 2026-12-27",
+  base_hotel: {
+    name: "香港JW萬豪酒店 (JW Marriott Hotel Hong Kong)",
+    address: "金鐘道88號太古廣場 (Pacific Place, 88 Queensway, Admiralty)",
+    mrt_station: "金鐘站 (Admiralty Station)",
+    check_in: "2026-12-24 15:00",
+    check_out: "2026-12-27 12:00",
+    booking_ref: "53,534 Points (Larger Guest room, 2 Double)"
+  },
+  flights: {
+    departure: {
+      airline: "香港航空 (Hong Kong Airlines)",
+      flight_no: "HX 263",
+      from: "TPE 16:30",
+      to: "HKG 18:40",
+      date: "2026-12-24"
+    },
+    return: {
+      airline: "香港航空 (Hong Kong Airlines)",
+      flight_no: "HX 260",
+      from: "HKG 16:30",
+      to: "TPE 18:20",
+      date: "2026-12-27"
+    }
+  },
+  days: [
+    {
+      day: 1,
+      date: "12/24 (四)",
+      fullDate: "2026-12-24",
+      subtitle: "平安夜抵港",
+      theme: "平安夜抵港 · 上環炭火串燒與蘇豪節慶夜色",
+      weather: "15°C – 20°C 乾爽微涼",
+      items: [
+        {
+          time: "16:30–18:40",
+          title: "航班 TPE ➔ HKG (HX 263)",
+          category: "交通",
+          catClass: "transit",
+          details: "搭乘香港航空 HX 263 抵達赤鱲角國際機場，預計辦理入境及提領行李出關約 19:30。"
+        },
+        {
+          time: "19:30–20:15",
+          title: "機場快綫 ➔ 金鐘 JW萬豪酒店",
+          category: "交通/住宿",
+          catClass: "hotel",
+          mapId: "man-ho",
+          details: "搭乘機場快綫至香港站（約 24 分鐘），轉乘港鐵一站或計程車至金鐘太古廣場 JW 萬豪酒店辦理 Check-in。"
+        },
+        {
+          time: "20:45–22:30",
+          title: "晚餐：Yardbird（上環）",
+          category: "美食",
+          catClass: "food",
+          mapId: "yardbird",
+          details: "米其林一星現代日式串燒：本地三黃雞炭火串燒、炸雞天婦羅 (KFC)、甜玉米天婦羅、特調調酒。\n💡 訂位更新：官方 Tock 現開放提前 14 天（12/09 23:50 待命、12/10 00:00 放位）線上預約 1–8 人席位；現場亦保留 Walk-in 名額，20:45 可避開首輪尖峰。"
+        },
+        {
+          time: "22:30–23:30",
+          title: "漫步上環／蘇豪區夜景",
+          category: "散步",
+          catClass: "culture",
+          mapId: "tai-kwun",
+          details: "沿荷李活道與蘇豪區感受平安夜街區節慶燈飾氛圍，隨後搭乘雙層叮叮車或計程車返抵金鐘飯店。"
+        }
+      ]
+    },
+    {
+      day: 2,
+      date: "12/25 (五)",
+      fullDate: "2026-12-25",
+      subtitle: "聖誕老香港",
+      theme: "懷舊茶室 · 中上環古蹟、不走回頭路採買與金殿星級晚宴",
+      weather: "15°C – 20°C 適合步行",
+      items: [
+        {
+          time: "08:30–10:30",
+          title: "早餐：陸羽茶室（中環）",
+          category: "美食/老街",
+          catClass: "culture",
+          mapId: "luk-yu",
+          details: "士丹利街九十年歷史名茶樓，必嚐古法滑雞球大包、豬肝燒賣與杏仁茶，沉浸於老香港嶺南木作與懷舊氛圍。"
+        },
+        {
+          time: "10:30–13:00",
+          title: "中環半山扶手電梯 ➔ 大館 (Tai Kwun) ➔ 文武廟",
+          category: "歷史文化",
+          catClass: "culture",
+          mapId: "tai-kwun",
+          details: "搭半山自動扶手電梯探索前中央裁判司署與域多利監獄古蹟群【大館】，續沿荷李活道、摩羅上街古董街漫步至【文武廟】（可順遊 PMQ 元創方）。"
+        },
+        {
+          time: "13:00–14:30",
+          title: "午餐：一樂燒鵝 或 鏞記酒家",
+          category: "美食",
+          catClass: "food",
+          mapId: "yat-lok",
+          details: "下午無休全天營業；一樂燒鵝主打米其林一星脆皮燒鵝瀨粉，鏞記酒家以炭燒燒鵝與蜜汁叉燒著稱、座位寬敞。"
+        },
+        {
+          time: "14:30–16:30",
+          title: "中上環順路採買路線（不走回頭路）",
+          category: "購物",
+          catClass: "shopping",
+          mapId: "on-kee",
+          details: "節點 1：上環急庇利街【安記海味總店】➔ 步行 10–12 分鐘 ➔ 節點 2：皇后大道中【豐澤萬邦行店 取 InBody Dial H30NWi】➔ 中環行人天橋天網 5–8 分鐘 ➔ 節點 3：ifc mall 1F Kiosk LA7【帝苑餅店取蝴蝶酥】。"
+        },
+        {
+          time: "16:30–17:30",
+          title: "回 JW 萬豪酒店放戰利品 ➔ 香港公園漫步",
+          category: "休閒",
+          catClass: "hike",
+          mapId: "hk-park",
+          details: "自香港站搭港鐵 1 站（或計程車約 HK$35）回金鐘將戰利品重物放回房間，就近漫步飯店後方尤德觀鳥園、流水溫室，回房更衣整備。"
+        },
+        {
+          time: "18:00–20:30",
+          title: "晚餐：萬豪金殿（已確認訂位）",
+          category: "米其林美食",
+          catClass: "food",
+          mapId: "man-ho",
+          confirmedRef: "HKGDT-5MK4AFPMWE7E",
+          details: "JW 萬豪酒店 3 樓米其林一星粵菜，4 位用餐（預訂號：HKGDT-5MK4AFPMWE7E），飯店電梯直達。"
+        }
+      ]
+    },
+    {
+      day: 3,
+      date: "12/26 (六)",
+      fullDate: "2026-12-26",
+      subtitle: "山海與火鍋",
+      theme: "港島山海稜線健行 · 堅尼地城維港夕陽與珍姐海鮮火鍋",
+      weather: "14°C – 19°C 郊野海風清朗",
+      items: [
+        {
+          time: "08:30–13:00",
+          title: "健行活動：港島經典山海徑",
+          category: "自然運動",
+          catClass: "hike",
+          mapId: "dragons-back",
+          details: "• 方案 A（首選）：【龍脊遠足徑】金鐘搭港鐵至筲箕灣站 A3 出口轉 9 號巴士至「土地灣」，全長 8.5km，約走 2.5–3 小時。\n• 方案 B（市區備案）：飯店後方【寶雲道健身徑】全長約 3km，平坦無階梯，俯瞰灣仔中環摩天天際線，約 1 小時。"
+        },
+        {
+          time: "13:00–14:30",
+          title: "午餐：石澳海濱小館 或 筲箕灣街坊燒味粉麵",
+          category: "美食",
+          catClass: "food",
+          mapId: "shek-o",
+          details: "龍脊終點可搭車至大浪灣／石澳海灘放鬆用餐，或搭 9 號巴士／紅色小巴／Uber 返回筲箕灣品嚐道地街坊魚蛋粉麵與燒味。"
+        },
+        {
+          time: "15:30–17:30",
+          title: "堅尼地城【卑路乍灣海濱長廊】",
+          category: "日落景觀",
+          catClass: "culture",
+          mapId: "kennedy-town",
+          details: "搭乘雙層叮叮車橫跨港島至西端終點站，漫步卑路乍灣海旁欣賞無遮蔽維多利亞港夕陽海景。"
+        },
+        {
+          time: "18:00 或 20:30",
+          title: "晚餐：珍姐海鮮火鍋飯店（BIG JJ Seafood）",
+          category: "美食",
+          catClass: "food",
+          mapId: "big-jj",
+          details: "中環遮打道 10 號太子大廈地庫人氣打邊爐（12/11 23:50 於 inline 搶訂）。必點：胡椒豬骨蜆煲、鮮切本地黃牛（封門柳／扇牯牛）、時令海鮮拼盤。"
+        }
+      ]
+    },
+    {
+      day: 4,
+      date: "12/27 (日)",
+      fullDate: "2026-12-27",
+      subtitle: "市井與賦歸",
+      theme: "北角叮叮車穿露天市集 · 香港站預辦登機與壓軸粵菜點心",
+      weather: "15°C – 20°C 悠閒返程",
+      items: [
+        {
+          time: "09:00–11:00",
+          title: "北角【春秧街】市井漫步",
+          category: "市井老街",
+          catClass: "culture",
+          mapId: "chun-yeung",
+          details: "體驗雙層叮叮車緩緩穿過春秧街露天傳統市場的奇景，品嚐北角道地茶餐廳早點與街頭雞蛋仔。"
+        },
+        {
+          time: "11:30–12:00",
+          title: "JW 萬豪酒店 Check-out & 香港站預辦登機",
+          category: "住宿",
+          catClass: "hotel",
+          mapId: "man-ho",
+          details: "12:00 前辦理退房，行李可直接拉至中環「香港站」辦理市區預辦登機與行李托運，輕鬆前往午餐。"
+        },
+        {
+          time: "12:30–14:00",
+          title: "午餐：都爹利會館 或 家全七福酒家",
+          category: "粵菜點心",
+          catClass: "food",
+          mapId: "duddells",
+          details: "品嚐米其林精緻手工粵式點心與脆皮乳豬，為 4 天 3 夜港島美食健行之旅畫下句點。"
+        },
+        {
+          time: "14:00–14:30",
+          title: "機場快綫（香港站 ➔ 赤鱲角機場）",
+          category: "交通",
+          catClass: "transit",
+          details: "自香港站搭乘機場快綫，車程約 24 分鐘直達香港國際機場。"
+        },
+        {
+          time: "16:30–18:20",
+          title: "航班 HKG ➔ TPE (HX 260)",
+          category: "交通",
+          catClass: "transit",
+          details: "搭乘香港航空 HX 260 返抵桃園國際機場。"
+        }
+      ]
+    }
+  ]
+};
+
+const MAP_LOCATIONS = [
+  // 紅色：已定與重點名店 (red)
+  {
+    id: "yardbird",
+    name: "Yardbird（上環）",
+    layer: "red",
+    layerLabel: "重點名店 · Day 1 晚餐",
+    symbol: "串",
+    lat: 22.2869,
+    lng: 114.1488,
+    desc: "上環永樂街 154-158 號地下｜米其林一星炭火雞串燒、炸雞天婦羅（12/24 20:45）",
+    query: "Yardbird+154-158+Wing+Lok+Street+Sheung+Wan+Hong+Kong"
+  },
+  {
+    id: "man-ho",
+    name: "萬豪金殿 & 香港JW萬豪酒店",
+    layer: "red",
+    layerLabel: "已確認訂位 · 大本營飯店",
+    symbol: "★",
+    lat: 22.2775,
+    lng: 114.1662,
+    desc: "金鐘道 88 號太古廣場 3 樓｜12/25 18:00 聖誕晚宴（預訂號：HKGDT-5MK4AFPMWE7E）",
+    query: "JW+Marriott+Hotel+Hong+Kong+Pacific+Place"
+  },
+  {
+    id: "big-jj",
+    name: "珍姐海鮮火鍋飯店 (BIG JJ)",
+    layer: "red",
+    layerLabel: "重點名店 · Day 3 晚餐",
+    symbol: "鍋",
+    lat: 22.2815,
+    lng: 114.1592,
+    desc: "中環遮打道 10 號太子大廈地庫｜胡椒豬骨蜆煲、手切本地黃牛（12/11 23:50 inline 搶訂）",
+    query: "Big+JJ+Seafood+Hotpot+Prince's+Building+Central+Hong+Kong"
+  },
+  {
+    id: "yat-lok",
+    name: "一樂燒鵝 ／ 鏞記酒家",
+    layer: "red",
+    layerLabel: "重點名店 · Day 2 午餐",
+    symbol: "鵝",
+    lat: 22.2825,
+    lng: 114.1552,
+    desc: "中環士丹利街／威靈頓街｜下午無休全天營業，米其林脆皮燒鵝與蜜汁叉燒",
+    query: "Yat+Lok+Restaurant+Stanley+Street+Central+Hong+Kong"
+  },
+  {
+    id: "duddells",
+    name: "都爹利會館 ／ 家全七福",
+    layer: "red",
+    layerLabel: "重點名店 · Day 4 午餐",
+    symbol: "點",
+    lat: 22.2800,
+    lng: 114.1574,
+    desc: "中環都爹利街 1 號｜香港站預辦登機後步行即達，精緻手工點心與脆皮乳豬",
+    query: "Duddell's+1+Duddell+Street+Central+Hong+Kong"
+  },
+
+  // 藍色：文化老街與市集景觀 (blue)
+  {
+    id: "luk-yu",
+    name: "陸羽茶室",
+    layer: "blue",
+    layerLabel: "老街文化 · Day 2 早餐",
+    symbol: "茶",
+    lat: 22.2823,
+    lng: 114.1559,
+    desc: "中環士丹利街 24 號｜古法滑雞球大包、豬肝燒賣，經典老香港茶室風華",
+    query: "Luk+Yu+Tea+House+24+Stanley+Street+Central+Hong+Kong"
+  },
+  {
+    id: "tai-kwun",
+    name: "大館 Tai Kwun & 半山扶手電梯",
+    layer: "blue",
+    layerLabel: "文化古蹟 · Day 2 上午",
+    symbol: "館",
+    lat: 22.2814,
+    lng: 114.1541,
+    desc: "中環荷李活道 10 號｜前中區警署、中央裁判司署與域多利監獄活化古蹟群",
+    query: "Tai+Kwun+10+Hollywood+Road+Central+Hong+Kong"
+  },
+  {
+    id: "pmq",
+    name: "PMQ 元創方",
+    layer: "blue",
+    layerLabel: "文創聚落 · Day 2 順遊",
+    symbol: "藝",
+    lat: 22.2834,
+    lng: 114.1518,
+    desc: "中環鴨巴甸街 35 號｜荷李活道與文武廟之間，本地設計選物空間",
+    query: "PMQ+35+Aberdeen+Street+Central+Hong+Kong"
+  },
+  {
+    id: "man-mo",
+    name: "上環文武廟 & 摩羅上街",
+    layer: "blue",
+    layerLabel: "歷史老街 · Day 2 上午",
+    symbol: "廟",
+    lat: 22.2840,
+    lng: 114.1502,
+    desc: "上環荷李活道 124-126 號｜盤香繚繞百年古廟與古董老街散步",
+    query: "Man+Mo+Temple+Hollywood+Road+Sheung+Wan+Hong+Kong"
+  },
+  {
+    id: "kennedy-town",
+    name: "堅尼地城 卑路乍灣海濱長廊",
+    layer: "blue",
+    layerLabel: "維港夕陽 · Day 3 下午",
+    symbol: "夕",
+    lat: 22.2847,
+    lng: 114.1281,
+    desc: "堅尼地城城西道海旁｜搭雙層叮叮車至港島西端，飽覽無遮蔽維港日落",
+    query: "Belcher+Bay+Promenade+Kennedy+Town+Hong+Kong"
+  },
+  {
+    id: "chun-yeung",
+    name: "北角春秧街露天市場",
+    layer: "blue",
+    layerLabel: "市井老街 · Day 4 上午",
+    symbol: "叮",
+    lat: 22.2916,
+    lng: 114.2001,
+    desc: "北角春秧街｜雙層叮叮車穿過傳統露天菜市場奇景，順嚐北角雞蛋仔",
+    query: "Chun+Yeung+Street+North+Point+Hong+Kong"
+  },
+
+  // 綠色：健行自然路線 (green)
+  {
+    id: "dragons-back",
+    name: "龍脊遠足徑（土地灣登山口）",
+    layer: "green",
+    layerLabel: "健行首選 A · Day 3 上午",
+    symbol: "A",
+    lat: 22.2286,
+    lng: 114.2389,
+    desc: "石澳道土地灣站｜筲箕灣站 A3 出口轉 9 號巴士即達，全長 8.5km 經典山海稜線",
+    query: "To+Tei+Wan+Dragon's+Back+Trailhead+Hong+Kong"
+  },
+  {
+    id: "shek-o-peak",
+    name: "龍脊觀景台（打爛埕頂山 284m）",
+    layer: "green",
+    layerLabel: "健行首選 A · 稜線制高點",
+    symbol: "峰",
+    lat: 22.2356,
+    lng: 114.2432,
+    desc: "龍脊核心稜線段｜360 度俯瞰石澳半島、大浪灣與藍塘海峽",
+    query: "Shek+O+Peak+Dragon's+Back+Hong+Kong"
+  },
+  {
+    id: "shek-o",
+    name: "大浪灣終點 ／ 石澳海灘",
+    layer: "green",
+    layerLabel: "健行終點 · Day 3 午餐休整",
+    symbol: "灣",
+    lat: 22.2448,
+    lng: 114.2476,
+    desc: "大浪灣道｜可叫 Uber / HKTaxi 或搭 9 號巴士・紅色小巴返筲箕灣，或順遊石澳午餐",
+    query: "Big+Wave+Bay+Beach+Shek+O+Hong+Kong"
+  },
+  {
+    id: "bowen-road",
+    name: "寶雲道健身徑（市區輕鬆備案）",
+    layer: "green",
+    layerLabel: "健行備案 B · Day 3 彈性替代",
+    symbol: "B",
+    lat: 22.2725,
+    lng: 114.1695,
+    desc: "金鐘／灣仔半山｜飯店後方出發，全長 3km 平坦無階梯，約 1 小時眺望中環灣仔天際線",
+    query: "Bowen+Road+Fitness+Trail+Hong+Kong"
+  },
+  {
+    id: "hk-park",
+    name: "香港公園（尤德觀鳥園）",
+    layer: "green",
+    layerLabel: "都會綠洲 · Day 2 傍晚散步",
+    symbol: "園",
+    lat: 22.2771,
+    lng: 114.1613,
+    desc: "金鐘紅棉路 19 號｜緊鄰 JW 萬豪酒店後方，卸下戰利品後輕鬆漫步觀鳥園與溫室",
+    query: "Hong+Kong+Park+Admiralty+Hong+Kong"
+  },
+
+  // 黃色：伴手禮與 3C 取貨點 (yellow)
+  {
+    id: "on-kee",
+    name: "節點 1：安記海味總店",
+    layer: "yellow",
+    layerLabel: "採買節點 1 · 12/25 14:30",
+    symbol: "1",
+    lat: 22.2856,
+    lng: 114.1522,
+    desc: "上環急庇利街 8 號（上環站 A2 出口）｜營業 09:00–18:00，週日公休須於週五／六完成",
+    query: "On+Kee+Dry+Seafood+8+Cleverly+Street+Sheung+Wan+Hong+Kong"
+  },
+  {
+    id: "fortress",
+    name: "節點 2：豐澤萬邦行店 (InBody H30)",
+    layer: "yellow",
+    layerLabel: "採買節點 2 · 步行 10–12 分鐘",
+    symbol: "2",
+    lat: 22.2818,
+    lng: 114.1567,
+    desc: "中環皇后大道中 33 號萬邦行地下｜自取 InBody Dial H30NWi",
+    query: "Fortress+Melbourne+Plaza+33+Queen's+Road+Central+Hong+Kong"
+  },
+  {
+    id: "ifc-palmier",
+    name: "節點 3：帝苑餅店專櫃 (ifc mall)",
+    layer: "yellow",
+    layerLabel: "採買節點 3 · 天橋步行 5–8 分鐘",
+    symbol: "3",
+    lat: 22.2852,
+    lng: 114.1585,
+    desc: "中環 ifc mall 1 樓 Kiosk LA7｜走中環行人天橋天網避雨直達，領完直接香港站搭車返金鐘",
+    query: "Fine+Foods+Shop+ifc+mall+Central+Hong+Kong"
+  }
+];
+
+const LAYER_COLORS = {
+  red: "#C8372D",
+  blue: "#1F5B9C",
+  green: "#1B7A54",
+  yellow: "#B9720E"
+};
+
+let hkMap = null;
+let markerMap = {};
+let shoppingPolyline = null;
+let hikePolyline = null;
+let activeLayer = "all";
+let activeDay = "all";
+
+/* Toast Helper */
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add("visible");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => {
+    toast.classList.remove("visible");
+  }, 2600);
+}
+
+/* Copy Booking Reference */
+function copyVoucher(code) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => {
+      showToast(`已複製萬豪金殿預訂號：${code}`);
+    });
+  } else {
+    showToast(`預訂號：${code}`);
+  }
+}
+
+/* Live Countdown Timers */
+function updateCountdowns() {
+  const targets = [
+    {
+      elId: "countdown-yardbird",
+      targetIso: "2026-12-09T23:50:00+08:00",
+      doneText: "已開放 Tock 訂位！"
+    },
+    {
+      elId: "countdown-bigjj",
+      targetIso: "2026-12-11T23:50:00+08:00",
+      doneText: "已開放 inline 訂位！"
+    }
+  ];
+
+  const now = Date.now();
+  targets.forEach(({ elId, targetIso, doneText }) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const diff = new Date(targetIso).getTime() - now;
+    if (diff <= 0) {
+      el.textContent = doneText;
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    const pad = (n) => String(n).padStart(2, "0");
+    el.textContent = `${days}天 ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+  });
+}
+
+/* Interactive Checklist Persistence */
+const CHECKLIST_STORAGE_KEY = "hk2026_christmas_checklist_v1";
+
+function initChecklist() {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || "{}");
+  } catch (_) {
+    saved = {};
+  }
+
+  const checkboxes = document.querySelectorAll(".js-check-input");
+  const updateProgress = () => {
+    let doneCount = 0;
+    checkboxes.forEach((cb) => {
+      const label = cb.closest(".check-item");
+      if (cb.checked) {
+        doneCount++;
+        if (label) label.classList.add("done");
+      } else if (label) {
+        label.classList.remove("done");
+      }
+    });
+    const prog = document.getElementById("checklist-progress");
+    if (prog) {
+      prog.textContent = `已完成 ${doneCount} / ${checkboxes.length} 項`;
+    }
+  };
+
+  checkboxes.forEach((cb) => {
+    const key = cb.dataset.taskId;
+    if (saved[key]) {
+      cb.checked = true;
+    }
+    cb.addEventListener("change", () => {
+      saved[key] = cb.checked;
+      try {
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(saved));
+      } catch (_) {}
+      updateProgress();
+    });
+  });
+
+  updateProgress();
+}
+
+/* Render Day Tabs & Daily Itinerary Panels */
+function renderItinerary(selectedDay = "all") {
+  activeDay = selectedDay;
+  const container = document.getElementById("days-container");
+  if (!container) return;
+
+  document.querySelectorAll(".day-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.day === String(selectedDay));
+  });
+
+  const daysToShow =
+    selectedDay === "all"
+      ? ITINERARY_DATA.days
+      : ITINERARY_DATA.days.filter((d) => String(d.day) === String(selectedDay));
+
+  container.innerHTML = daysToShow
+    .map((dayObj) => {
+      const rowsHtml = dayObj.items
+        .map((item) => {
+          const refHtml = item.confirmedRef
+            ? `<span class="ref-inline">預訂號 ${item.confirmedRef}</span>`
+            : "";
+          const mapBtnHtml = item.mapId
+            ? `<div class="timeline-actions">
+                 <button type="button" class="map-jump-btn" data-map-target="${item.mapId}">
+                   📍 在地圖查看位置
+                 </button>
+               </div>`
+            : "";
+          return `
+            <div class="timeline-row">
+              <div class="time-slot">${item.time}</div>
+              <div class="timeline-body">
+                <div class="timeline-title-row">
+                  <span class="timeline-title">${item.title}</span>
+                  <span class="cat-tag ${item.catClass}">${item.category}</span>
+                  ${refHtml}
+                </div>
+                <p class="timeline-desc">${item.details}</p>
+                ${mapBtnHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <article class="day-panel" id="day-panel-${dayObj.day}">
+          <div class="day-panel-header">
+            <div class="day-panel-title-group">
+              <div class="day-badge-row">
+                <span class="day-pill">DAY ${dayObj.day} · ${dayObj.date}</span>
+              </div>
+              <h3 class="day-theme">${dayObj.theme}</h3>
+            </div>
+            <span class="day-weather">🌤️ ${dayObj.weather}</span>
+          </div>
+          <div class="timeline-list">
+            ${rowsHtml}
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  container.querySelectorAll("[data-map-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      focusLocationOnMap(btn.dataset.mapTarget);
+    });
+  });
+}
+
+/* Leaflet Interactive Map & Layer Filtering */
+function initLeafletMap() {
+  const mapEl = document.getElementById("hk-map");
+  if (!mapEl || typeof L === "undefined") return;
+
+  hkMap = L.map("hk-map", {
+    center: [22.275, 114.172],
+    zoom: 13,
+    scrollWheelZoom: false
+  });
+
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; CARTO',
+    subdomains: "abcd",
+    maxZoom: 19
+  }).addTo(hkMap);
+
+  // 12/25 不走回頭路採買動線虛線
+  shoppingPolyline = L.polyline(
+    [
+      [22.2856, 114.1522], // 安記海味
+      [22.2818, 114.1567], // 豐澤萬邦行
+      [22.2852, 114.1585]  // ifc 帝苑餅店
+    ],
+    {
+      color: LAYER_COLORS.yellow,
+      weight: 4,
+      opacity: 0.88,
+      dashArray: "8, 8"
+    }
+  ).addTo(hkMap);
+
+  // 12/26 龍脊遠足徑路線實線
+  hikePolyline = L.polyline(
+    [
+      [22.2286, 114.2389], // 土地灣登山口
+      [22.2356, 114.2432], // 打爛埕頂山
+      [22.2448, 114.2476]  // 大浪灣終點
+    ],
+    {
+      color: LAYER_COLORS.green,
+      weight: 4,
+      opacity: 0.85
+    }
+  ).addTo(hkMap);
+
+  MAP_LOCATIONS.forEach((loc) => {
+    const icon = L.divIcon({
+      className: "",
+      html: `<div class="hk-pin ${loc.layer}">${loc.symbol}</div>`,
+      iconSize: [32, 32],
+      iconAnchor: [16, 16],
+      popupAnchor: [0, -16]
+    });
+
+    const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${loc.query}`;
+    const popupHtml = `
+      <div class="popup-card">
+        <span class="popup-layer-tag" style="background:${LAYER_COLORS[loc.layer]}">${loc.layerLabel}</span>
+        <h4>${loc.name}</h4>
+        <p>${loc.desc}</p>
+        <a class="popup-gmaps-link" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">
+          開啟 Google Maps 導航 ↗
+        </a>
+      </div>
+    `;
+
+    const marker = L.marker([loc.lat, loc.lng], { icon }).bindPopup(popupHtml);
+    marker.addTo(hkMap);
+    markerMap[loc.id] = { marker, loc };
+  });
+}
+
+function filterMapLayer(layer) {
+  activeLayer = layer;
+  document.querySelectorAll(".layer-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.layer === layer);
+  });
+
+  if (!hkMap) return;
+
+  const visibleLatLngs = [];
+
+  Object.values(markerMap).forEach(({ marker, loc }) => {
+    const show = layer === "all" || loc.layer === layer;
+    if (show) {
+      if (!hkMap.hasLayer(marker)) marker.addTo(hkMap);
+      visibleLatLngs.push([loc.lat, loc.lng]);
+    } else if (hkMap.hasLayer(marker)) {
+      hkMap.removeLayer(marker);
+    }
+  });
+
+  if (shoppingPolyline) {
+    if (layer === "all" || layer === "yellow") {
+      if (!hkMap.hasLayer(shoppingPolyline)) shoppingPolyline.addTo(hkMap);
+    } else if (hkMap.hasLayer(shoppingPolyline)) {
+      hkMap.removeLayer(shoppingPolyline);
+    }
+  }
+
+  if (hikePolyline) {
+    if (layer === "all" || layer === "green") {
+      if (!hkMap.hasLayer(hikePolyline)) hikePolyline.addTo(hkMap);
+    } else if (hkMap.hasLayer(hikePolyline)) {
+      hkMap.removeLayer(hikePolyline);
+    }
+  }
+
+  if (visibleLatLngs.length > 0) {
+    const bounds = L.latLngBounds(visibleLatLngs);
+    hkMap.fitBounds(bounds, { padding: [42, 42], maxZoom: 16 });
+  }
+}
+
+function focusLocationOnMap(locationId) {
+  const entry = markerMap[locationId];
+  if (!entry || !hkMap) return;
+
+  if (activeLayer !== "all" && activeLayer !== entry.loc.layer) {
+    filterMapLayer("all");
+  }
+
+  const mapSection = document.getElementById("map-section");
+  if (mapSection) {
+    mapSection.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  setTimeout(() => {
+    hkMap.setView([entry.loc.lat, entry.loc.lng], 16, { animate: true });
+    entry.marker.openPopup();
+  }, 320);
+}
+
+/* Export .ics Calendar File for Companions */
+function downloadBookingIcs() {
+  const icsLines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//2026 HK Christmas Trip//Booking Reminders//ZH",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    "UID:yardbird-20261209@hk-christmas-trip",
+    "DTSTAMP:20261207T120000Z",
+    "DTSTART:20261209T155000Z",
+    "DTEND:20261209T161500Z",
+    "SUMMARY:搶訂 Yardbird 香港上環 (12/24 平安夜晚餐)",
+    "LOCATION:https://www.exploretock.com/yardbirdhongkong",
+    "DESCRIPTION:提前 14 天於 12/10 00:00 (UTC+8) 開放 12/24 訂位。Tock: https://www.exploretock.com/yardbirdhongkong",
+    "END:VEVENT",
+    "BEGIN:VEVENT",
+    "UID:bigjj-20261211@hk-christmas-trip",
+    "DTSTAMP:20261207T120000Z",
+    "DTSTART:20261211T155000Z",
+    "DTEND:20261211T161500Z",
+    "SUMMARY:搶訂 珍姐海鮮火鍋 BIG JJ (12/26 晚市)",
+    "LOCATION:https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk",
+    "DESCRIPTION:12/12 00:00 放位 (訂金 HK$500/位)。必點：胡椒豬骨蜆煲、鮮切本地黃牛、時令海鮮拼盤。",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "2026-hk-booking-reminders.ics";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+  showToast("已下載訂位提醒行事曆 (.ics)");
+}
+
+/* Initialization */
+document.addEventListener("DOMContentLoaded", () => {
+  updateCountdowns();
+  setInterval(updateCountdowns, 1000);
+
+  initChecklist();
+  renderItinerary("all");
+  initLeafletMap();
+
+  // Day Tab Buttons
+  document.querySelectorAll(".day-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      renderItinerary(btn.dataset.day);
+    });
+  });
+
+  // Map Layer Filter Buttons
+  document.querySelectorAll(".layer-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterMapLayer(btn.dataset.layer);
+    });
+  });
+
+  // Copy Voucher Button
+  const copyBtn = document.getElementById("btn-copy-voucher");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      copyVoucher("HKGDT-5MK4AFPMWE7E");
+    });
+  }
+
+  // Export ICS Button
+  const icsBtn = document.getElementById("btn-download-ics");
+  if (icsBtn) {
+    icsBtn.addEventListener("click", downloadBookingIcs);
+  }
+
+  // Shopping Route Map Preview Button
+  const previewShoppingBtn = document.getElementById("btn-preview-shopping");
+  if (previewShoppingBtn) {
+    previewShoppingBtn.addEventListener("click", () => {
+      filterMapLayer("yellow");
+      const mapSection = document.getElementById("map-section");
+      if (mapSection) mapSection.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  // Hike Route Map Preview Button
+  const previewHikeBtn = document.getElementById("btn-preview-hike");
+  if (previewHikeBtn) {
+    previewHikeBtn.addEventListener("click", () => {
+      filterMapLayer("green");
+      const mapSection = document.getElementById("map-section");
+      if (mapSection) mapSection.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  // Hike Plan A / Plan B Toggle
+  document.querySelectorAll(".hike-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const plan = btn.dataset.plan;
+      document.querySelectorAll(".hike-tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.plan === plan);
+      });
+      document.querySelectorAll(".hike-plan-content").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `hike-plan-${plan}`);
+      });
+    });
+  });
+});

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 香港聖誕 4 天 3 夜美食與健行之旅 | 12/24–12/27 行程規劃書</title>
+  <meta name="description" content="2026 香港聖誕 4 天 3 夜（12/24–12/27）完整互動行程規劃：航班、金鐘 JW 萬豪酒店、萬豪金殿訂位憑證、Yardbird 與珍姐海鮮火鍋搶訂倒數、龍脊健行雙方案及中上環採買不走回頭路地圖。" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet 1.9.4 CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="top-nav" aria-label="主導覽列">
+    <div class="top-nav-inner">
+      <div class="brand-mark">
+        <span class="brand-stamp">HKG '26</span>
+        <span>香港聖誕美食健行之旅</span>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="#actions-section" id="nav-actions">訂位與憑證</a>
+        <a class="nav-link" href="#schedule-section" id="nav-schedule">每日行程</a>
+        <a class="nav-link" href="#map-section" id="nav-map">互動地圖</a>
+        <a class="nav-link" href="#logistics-section" id="nav-logistics">採買與健行動線</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero & Core Logistics Overview -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">2026.12.24 (THU) – 12.27 (SUN) · HONG KONG ISLAND</span>
+      <h1>2026 香港聖誕 4 天 3 夜美食與健行之旅</h1>
+      <p class="hero-subtitle">
+        以金鐘太古廣場 JW 萬豪酒店為核心基地，串聯米其林星級粵菜、炭火串燒、港式打邊爐、中上環百年老街採買動線與石澳龍脊山海稜線。
+      </p>
+
+      <div class="hero-actions">
+        <a href="#schedule-section" class="btn btn-primary" id="hero-btn-schedule">瀏覽 4 日行程表</a>
+        <button type="button" class="btn btn-ghost-light" id="btn-download-ics">📅 匯出搶訂提醒 (.ics)</button>
+        <a href="data/itinerary.json" download="2026-hk-christmas-itinerary.json" class="btn btn-ghost-light" id="hero-btn-json">下載 JSON 規格檔</a>
+      </div>
+
+      <div class="logistics-overview">
+        <!-- Outbound Flight -->
+        <div class="overview-card">
+          <div class="overview-label">
+            <span>去程航班 · 2026-12-24 (四)</span>
+            <span>HX 263</span>
+          </div>
+          <div class="flight-route">
+            <span class="flight-airport">TPE 16:30</span>
+            <span class="flight-arrow">➔</span>
+            <span class="flight-airport">HKG 18:40</span>
+          </div>
+          <div class="flight-meta">
+            香港航空 (Hong Kong Airlines)<br />
+            抵達赤鱲角機場，出關約 19:30 轉機場快綫
+          </div>
+        </div>
+
+        <!-- Return Flight -->
+        <div class="overview-card">
+          <div class="overview-label">
+            <span>回程航班 · 2026-12-27 (日)</span>
+            <span>HX 260</span>
+          </div>
+          <div class="flight-route">
+            <span class="flight-airport">HKG 16:30</span>
+            <span class="flight-arrow">➔</span>
+            <span class="flight-airport">TPE 18:20</span>
+          </div>
+          <div class="flight-meta">
+            香港航空 (Hong Kong Airlines)<br />
+            12:00 退房後於「香港站」市區預辦登機托運
+          </div>
+        </div>
+
+        <!-- Base Hotel -->
+        <div class="overview-card">
+          <div class="overview-label">
+            <span>大本營住宿 · 3 晚連泊</span>
+            <span>金鐘站 (Admiralty)</span>
+          </div>
+          <div class="hotel-title">香港JW萬豪酒店 (JW Marriott Hotel Hong Kong)</div>
+          <div class="hotel-meta">
+            <span>📍 金鐘道 88 號太古廣場 (Pacific Place, 88 Queensway)</span>
+            <span>🕒 入住 12/24 15:00 ｜ 退房 12/27 12:00</span>
+            <span>🎫 53,534 Points · Larger Guest room, 2 Double</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- Section 1: Reservations, Countdowns & Vouchers -->
+    <section id="actions-section" aria-labelledby="heading-actions">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">RESERVATIONS &amp; ACTION ITEMS</span>
+          <h2 class="section-title" id="heading-actions">預約搶訂倒數、確認憑證與待辦清單</h2>
+        </div>
+        <p class="section-desc">兩大名店皆為提前 14 天午夜 00:00 (UTC+8) 放位，建議提前 10 分鐘登入待命</p>
+      </div>
+
+      <div class="action-grid">
+        <!-- Card 1: Yardbird Countdown -->
+        <article class="action-card">
+          <div class="action-card-top">
+            <span class="status-tag urgent">🔥 12/09 23:50 搶位待命</span>
+            <h3>Yardbird（上環）12/24 平安夜晚餐</h3>
+            <div class="countdown-box">
+              <div class="countdown-label">距離 12/09 23:50<br />(12/10 00:00 放位)</div>
+              <div class="countdown-timer" id="countdown-yardbird">計算中...</div>
+            </div>
+            <p class="action-details">
+              <strong>規則更新：</strong>官方 Tock 現開放<strong>提前 14 天於 00:00 (台灣/香港時間)</strong> 線上預約 1–8 人（保留 15 分鐘、限時 90 分鐘），現場亦留 Walk-in 席位。12/25 公休，12/24 正常營業。
+            </p>
+            <div class="must-order-list">
+              <span class="dish-chip">三黃雞炭火串燒</span>
+              <span class="dish-chip">炸雞天婦羅</span>
+              <span class="dish-chip">玉米天婦羅</span>
+              <span class="dish-chip">特調調酒</span>
+            </div>
+          </div>
+          <div class="action-card-footer">
+            <a href="https://www.exploretock.com/yardbirdhongkong" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="btn-book-yardbird">
+              前往 Tock 訂位頁 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: BIG JJ Countdown -->
+        <article class="action-card">
+          <div class="action-card-top">
+            <span class="status-tag urgent">🍲 12/11 23:50 搶位待命</span>
+            <h3>珍姐海鮮火鍋 (BIG JJ) 12/26 晚市</h3>
+            <div class="countdown-box">
+              <div class="countdown-label">距離 12/11 23:50<br />(12/12 00:00 放位)</div>
+              <div class="countdown-timer" id="countdown-bigjj">計算中...</div>
+            </div>
+            <p class="action-details">
+              <strong>平台：</strong>inline 線上訂位｜<strong>訂金：</strong>HK$500／位（信用卡預授權，48h 內取消退 50%，24h 內不退）。目標時段 18:00 或 20:30，地點位於中環太子大廈地庫。
+            </p>
+            <div class="must-order-list">
+              <span class="dish-chip">胡椒豬骨蜆煲</span>
+              <span class="dish-chip">鮮切黃牛(封門柳/扇牯牛)</span>
+              <span class="dish-chip">時令海鮮拼盤</span>
+            </div>
+          </div>
+          <div class="action-card-footer">
+            <a href="https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="btn-book-bigjj">
+              前往 inline 訂位頁 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: Man Ho Confirmed Voucher -->
+        <article class="action-card">
+          <div class="action-card-top">
+            <span class="status-tag confirmed">✓ 已確認訂位 · 米其林一星</span>
+            <h3>萬豪金殿 (Man Ho) 12/25 聖誕晚宴</h3>
+            <div class="voucher-code-box">
+              <div>
+                <span style="font-size:0.72rem;color:#6E7D8E;display:block;">預約確認號 BOOKING REF</span>
+                <span class="voucher-code">HKGDT-5MK4AFPMWE7E</span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-copy-voucher">複製</button>
+            </div>
+            <p class="action-details">
+              <strong>用餐時間：</strong>2026-12-25 (五) 18:00–20:30<br />
+              <strong>用餐人數：</strong>4 位成人<br />
+              <strong>餐廳位置：</strong>金鐘 JW 萬豪酒店 3 樓（下午採買回房放戰利品後，由客房搭電梯直達）
+            </p>
+          </div>
+          <div class="action-card-footer">
+            <a href="https://www.google.com/maps/search/?api=1&query=Man+Ho+Chinese+Restaurant+JW+Marriott+Hong+Kong" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="btn-gmaps-manho">
+              查看餐廳資訊 ↗
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Pre-Trip Checklist -->
+      <div class="checklist-panel">
+        <div class="checklist-header">
+          <h3>📋 行前預購與庫存確認清單（點擊打勾自動儲存進度）</h3>
+          <span class="checklist-progress" id="checklist-progress">已完成 0 / 4 項</span>
+        </div>
+        <div class="checklist-items">
+          <label class="check-item">
+            <input type="checkbox" class="js-check-input" data-task-id="book-yardbird" id="chk-yardbird" />
+            <span>
+              <span class="check-title">12/09 23:50 搶訂 Yardbird 上環（12/24 20:45 晚餐）</span>
+              <span class="check-sub">Tock 平台 12/10 00:00 準時釋出 14 天後座位</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="js-check-input" data-task-id="book-bigjj" id="chk-bigjj" />
+            <span>
+              <span class="check-title">12/11 23:50 搶訂 珍姐海鮮火鍋（12/26 晚市）</span>
+              <span class="check-sub">inline 平台 12/12 00:00 放位，備妥信用卡預授權 HK$500/位</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="js-check-input" data-task-id="order-palmier" id="chk-palmier" />
+            <span>
+              <span class="check-title">帝苑餅店蝴蝶酥線上預購</span>
+              <span class="check-sub">取貨點：中環 ifc mall 1 樓專櫃 (Kiosk LA7) ｜ 取貨日：2026-12-25 下午</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="js-check-input" data-task-id="confirm-inbody" id="chk-inbody" />
+            <span>
+              <span class="check-title">InBody H30 庫存與門市自取確認</span>
+              <span class="check-sub">指定型號：InBody Dial H30NWi ｜ 豐澤萬邦行店（中環皇后大道中 33 號地下）</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Day Tabs & Detailed Schedule -->
+    <section id="schedule-section" aria-labelledby="heading-schedule">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">DAILY ITINERARY</span>
+          <h2 class="section-title" id="heading-schedule">每日詳細行程規劃表</h2>
+        </div>
+        <p class="section-desc">點擊天數切換單日視角，或點擊各站點直接連動下方互動地圖</p>
+      </div>
+
+      <div class="day-tabs-bar" role="tablist" aria-label="行程天數切換">
+        <button type="button" class="day-tab active" data-day="all" id="tab-day-all">
+          <span class="day-tab-num">ALL 4 DAYS</span>
+          <span class="day-tab-date">全部行程總覽</span>
+        </button>
+        <button type="button" class="day-tab" data-day="1" id="tab-day-1">
+          <span class="day-tab-num">DAY 1 · 平安夜</span>
+          <span class="day-tab-date">12/24 (四) 抵港串燒</span>
+        </button>
+        <button type="button" class="day-tab" data-day="2" id="tab-day-2">
+          <span class="day-tab-num">DAY 2 · 聖誕節</span>
+          <span class="day-tab-date">12/25 (五) 老街金殿</span>
+        </button>
+        <button type="button" class="day-tab" data-day="3" id="tab-day-3">
+          <span class="day-tab-num">DAY 3 · 山海日</span>
+          <span class="day-tab-date">12/26 (六) 龍脊珍姐</span>
+        </button>
+        <button type="button" class="day-tab" data-day="4" id="tab-day-4">
+          <span class="day-tab-num">DAY 4 · 賦歸日</span>
+          <span class="day-tab-date">12/27 (日) 春秧粵點</span>
+        </button>
+      </div>
+
+      <div class="days-wrapper" id="days-container"></div>
+    </section>
+
+    <!-- Section 3: Interactive Layered Map -->
+    <section id="map-section" aria-labelledby="heading-map">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">INTERACTIVE MAP LAYERS</span>
+          <h2 class="section-title" id="heading-map">港島四色互動地圖分組</h2>
+        </div>
+        <p class="section-desc">依餐廳名店、文化老街、山海健行與採買取貨四類圖層即時篩選</p>
+      </div>
+
+      <div class="map-shell">
+        <div class="map-toolbar">
+          <div class="layer-filters" role="group" aria-label="地圖圖層篩選">
+            <button type="button" class="layer-btn active" data-layer="all" id="layer-btn-all">
+              全部圖層 (19)
+            </button>
+            <button type="button" class="layer-btn" data-layer="red" id="layer-btn-red">
+              <span class="layer-dot red"></span>紅色：已定與重點名店
+            </button>
+            <button type="button" class="layer-btn" data-layer="blue" id="layer-btn-blue">
+              <span class="layer-dot blue"></span>藍色：文化老街與海濱市集
+            </button>
+            <button type="button" class="layer-btn" data-layer="green" id="layer-btn-green">
+              <span class="layer-dot green"></span>綠色：健行自然路線
+            </button>
+            <button type="button" class="layer-btn" data-layer="yellow" id="layer-btn-yellow">
+              <span class="layer-dot yellow"></span>黃色：伴手禮與 3C 取貨點
+            </button>
+          </div>
+        </div>
+
+        <div id="hk-map" aria-label="香港四天三夜行程互動地圖"></div>
+
+        <div class="map-legend-footer">
+          <span>🟡 黃色虛線：12/25 中上環不走回頭路採買動線（安記 ➔ 豐澤 ➔ ifc）</span>
+          <span>🟢 綠色實線：12/26 龍脊遠足徑稜線段（土地灣 ➔ 打爛埕頂山 ➔ 大浪灣）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Specialized Routing & Logistics -->
+    <section id="logistics-section" aria-labelledby="heading-logistics">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">ROUTING &amp; CONTINGENCY</span>
+          <h2 class="section-title" id="heading-logistics">專項動線與交通撤退指引</h2>
+        </div>
+        <p class="section-desc">針對重物採買卸貨與郊野健行接駁設計的最佳無縫路線</p>
+      </div>
+
+      <div class="routes-grid">
+        <!-- Module 1: 12/25 Shopping Route -->
+        <article class="route-card">
+          <div class="route-card-header">
+            <div>
+              <span class="section-kicker">DEC 25 · AFTERNOON CORRIDOR</span>
+              <h3>12/25 中上環採買流暢動線（不走回頭路）</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-preview-shopping">地圖預覽動線</button>
+          </div>
+
+          <div class="alert-note">
+            ⚠️ <strong>公休提醒：</strong>安記海味總店週日（12/27）公休，務必於 12/25 下午順路完成（或 12/26 補買）。
+          </div>
+
+          <div class="step-flow">
+            <div class="step-node">
+              <div class="step-node-title">
+                <span>安記海味總店</span>
+                <span class="step-num">節點 1</span>
+              </div>
+              <p>📍 上環急庇利街 8 號（港鐵上環站 A2 出口）｜營業時間 09:00–18:00</p>
+            </div>
+
+            <div class="step-connector">↓ 沿皇后大道中往中環方向步行約 10–12 分鐘</div>
+
+            <div class="step-node">
+              <div class="step-node-title">
+                <span>豐澤 Fortress（萬邦行店）</span>
+                <span class="step-num">節點 2</span>
+              </div>
+              <p>📍 中環皇后大道中 33 號萬邦行地下｜自取 <strong>InBody Dial H30NWi</strong></p>
+            </div>
+
+            <div class="step-connector">↓ 走中環行人天橋天網步行約 5–8 分鐘（全程避雨、避開地面車流）</div>
+
+            <div class="step-node">
+              <div class="step-node-title">
+                <span>帝苑餅店專櫃（中環 ifc mall）</span>
+                <span class="step-num">節點 3</span>
+              </div>
+              <p>📍 中環 ifc mall 1 樓 Kiosk LA7｜領取線上預購蝴蝶酥</p>
+            </div>
+
+            <div class="step-connector">↓ 卸貨返程：樓下即香港站</div>
+
+            <div class="step-node">
+              <div class="step-node-title">
+                <span>快速卸貨返抵金鐘 JW 萬豪酒店</span>
+                <span class="step-num" style="background:#122132;">返程</span>
+              </div>
+              <p>自香港站搭港鐵 1 站至金鐘站（或排班計程車約 HK$35）直回房間放妥重物，輕鬆漫步香港公園並準備 18:00 萬豪金殿晚宴。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Module 2: 12/26 Hiking Plans & Exit Strategy -->
+        <article class="route-card">
+          <div class="route-card-header">
+            <div>
+              <span class="section-kicker">DEC 26 · TRAIL &amp; TRANSIT</span>
+              <h3>12/26 健行雙方案與接駁撤退計畫</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-preview-hike">地圖預覽步道</button>
+          </div>
+
+          <div class="hike-plan-tabs" role="tablist">
+            <button type="button" class="hike-tab-btn active" data-plan="a" id="btn-hike-plan-a">
+              方案 A（首選）：龍脊遠足徑
+            </button>
+            <button type="button" class="hike-tab-btn" data-plan="b" id="btn-hike-plan-b">
+              方案 B（備案）：寶雲道健身徑
+            </button>
+          </div>
+
+          <!-- Plan A Content -->
+          <div class="hike-plan-content active" id="hike-plan-a">
+            <div class="hike-stats">
+              <div class="hike-stat-box">
+                <span class="hike-stat-val">8.5 km</span>
+                <span class="hike-stat-lbl">步道全長</span>
+              </div>
+              <div class="hike-stat-box">
+                <span class="hike-stat-val">2.5–3 hr</span>
+                <span class="hike-stat-lbl">預估時間</span>
+              </div>
+              <div class="hike-stat-box">
+                <span class="hike-stat-val">284 m</span>
+                <span class="hike-stat-lbl">打爛埕頂山最高點</span>
+              </div>
+            </div>
+
+            <div class="step-flow">
+              <div class="step-node">
+                <div class="step-node-title">
+                  <span>去程接駁（金鐘 ➔ 土地灣登山口）</span>
+                  <span class="step-num green">去程</span>
+                </div>
+                <p>港鐵<strong>金鐘站</strong>（港島綫）➔ <strong>筲箕灣站 A3 出口</strong> ➔ 筲箕灣巴士總站轉乘<strong>城巴 9 號線</strong>（往石澳）➔ 於<strong>「土地灣」站</strong>下車即達登山口。</p>
+              </div>
+
+              <div class="step-node">
+                <div class="step-node-title">
+                  <span>返程與撤退方案（大浪灣／石澳 ➔ 市區）</span>
+                  <span class="step-num green">撤退</span>
+                </div>
+                <p>
+                  • 大浪灣終點步行約 15 分鐘至大浪灣道主要路段。<br />
+                  • <strong>快速叫車：</strong>透過 <strong>Uber</strong> 或 <strong>HKTaxi App</strong> 叫車接駁回筲箕灣站。<br />
+                  • <strong>大眾運輸：</strong>搭乘 9 號巴士或紅色小巴返回筲箕灣站，亦可順遊石澳海灘於海濱小館午餐。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plan B Content -->
+          <div class="hike-plan-content" id="hike-plan-b">
+            <div class="hike-stats">
+              <div class="hike-stat-box">
+                <span class="hike-stat-val">~3.0 km</span>
+                <span class="hike-stat-lbl">平坦無階梯</span>
+              </div>
+              <div class="hike-stat-box">
+                <span class="hike-stat-val">~1.0 hr</span>
+                <span class="hike-stat-lbl">輕鬆散步</span>
+              </div>
+              <div class="hike-stat-box">
+                <span class="hike-stat-val">0 轉乘</span>
+                <span class="hike-stat-lbl">飯店後方即達</span>
+              </div>
+            </div>
+
+            <div class="step-flow">
+              <div class="step-node">
+                <div class="step-node-title">
+                  <span>市區天際線輕鬆路線（遇雨或想睡晚備案）</span>
+                  <span class="step-num green">動線</span>
+                </div>
+                <p>自金鐘 JW 萬豪酒店後方經香港公園／堅尼地道上行至<strong>寶雲道健身徑</strong>，全程林蔭平坦無階梯，沿途俯瞰灣仔與中環摩天大樓天際線，可隨時由灣仔峽道下山銜接灣仔茶餐廳午餐。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>2026 香港聖誕 4 天 3 夜美食與健行之旅</strong> · 12/24–12/27 · JW Marriott Hong Kong Base</p>
+    <p style="margin-top:0.35rem;opacity:0.75;">Structured Itinerary &amp; Interactive Map · Built for GitHub Pages</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Leaflet 1.9.4 JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
