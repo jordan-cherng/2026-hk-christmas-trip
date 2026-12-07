@@ -11,9 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet 1.9.4 CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -297,7 +294,11 @@
           </div>
         </div>
 
-        <div id="hk-map" aria-label="香港四天三夜行程互動地圖"></div>
+        <div id="hk-map" aria-label="香港四天三夜行程 Google Maps 互動地圖"></div>
+
+        <div class="map-active-spot-banner" id="map-active-spot-banner"></div>
+
+        <div class="spot-chips-bar" id="spot-chips-bar" aria-label="地圖景點快速切換"></div>
 
         <div class="map-legend-footer">
           <span>🟡 黃色虛線：12/25 中上環不走回頭路採買動線（安記 ➔ 豐澤 ➔ ifc）</span>
@@ -324,7 +325,10 @@
               <span class="section-kicker">DEC 25 · AFTERNOON CORRIDOR</span>
               <h3>12/25 中上環採買流暢動線（不走回頭路）</h3>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-preview-shopping">地圖預覽動線</button>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-preview-shopping">地圖預覽</button>
+              <a href="https://www.google.com/maps/dir/On+Kee+Dry+Seafood,+8+Cleverly+St,+Sheung+Wan,+Hong+Kong/Fortress+Melbourne+Plaza,+33+Queen's+Rd+Central,+Central,+Hong+Kong/ifc+mall,+8+Finance+St,+Central,+Hong+Kong/JW+Marriott+Hotel+Hong+Kong/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="btn-gmaps-shopping-dir">Google Maps 路線 ↗</a>
+            </div>
           </div>
 
           <div class="alert-note">
@@ -471,8 +475,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Leaflet 1.9.4 JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="app.js"></script>
+  <!-- Google Maps JavaScript API (with automatic official Google Maps Embed fallback) -->
+  <script
+    async
+    defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBe4uq_8BGQJfzsIcu6USc3-c6g1KC5Uso&language=zh-TW&region=HK&callback=initMap"
+    onerror="handleGoogleMapsScriptError()">
+  </script>
 </body>
 </html>

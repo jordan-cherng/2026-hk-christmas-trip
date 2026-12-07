@@ -626,78 +626,190 @@ function renderItinerary(selectedDay = "all") {
   });
 }
 
-/* Leaflet Interactive Map & Layer Filtering */
-function initLeafletMap() {
-  const mapEl = document.getElementById("hk-map");
-  if (!mapEl || typeof L === "undefined") return;
+/* Google Maps Interactive Map, Spot Chips & Automatic Embed Fallback */
+let gInfoWindow = null;
+let useEmbedFallback = false;
+let activeSpotId = "man-ho";
+let googleMapReady = false;
 
-  hkMap = L.map("hk-map", {
-    center: [22.275, 114.172],
-    zoom: 13,
-    scrollWheelZoom: false
-  });
+function createSvgMarkerIcon(symbol, fillColor) {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34">
+      <circle cx="17" cy="17" r="15" fill="${fillColor}" stroke="#FFFFFF" stroke-width="2.5" />
+      <text x="17" y="21.5" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">${symbol}</text>
+    </svg>
+  `;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
 
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; CARTO',
-    subdomains: "abcd",
-    maxZoom: 19
-  }).addTo(hkMap);
+function renderSpotChips(layer = "all") {
+  const bar = document.getElementById("spot-chips-bar");
+  if (!bar) return;
 
-  // 12/25 不走回頭路採買動線虛線
-  shoppingPolyline = L.polyline(
-    [
-      [22.2856, 114.1522], // 安記海味
-      [22.2818, 114.1567], // 豐澤萬邦行
-      [22.2852, 114.1585]  // ifc 帝苑餅店
-    ],
-    {
-      color: LAYER_COLORS.yellow,
-      weight: 4,
-      opacity: 0.88,
-      dashArray: "8, 8"
-    }
-  ).addTo(hkMap);
+  const spots =
+    layer === "all"
+      ? MAP_LOCATIONS
+      : MAP_LOCATIONS.filter((loc) => loc.layer === layer);
 
-  // 12/26 龍脊遠足徑路線實線
-  hikePolyline = L.polyline(
-    [
-      [22.2286, 114.2389], // 土地灣登山口
-      [22.2356, 114.2432], // 打爛埕頂山
-      [22.2448, 114.2476]  // 大浪灣終點
-    ],
-    {
-      color: LAYER_COLORS.green,
-      weight: 4,
-      opacity: 0.85
-    }
-  ).addTo(hkMap);
+  bar.innerHTML = spots
+    .map(
+      (loc) => `
+      <button type="button" class="spot-chip ${loc.id === activeSpotId ? "active" : ""}" data-spot-id="${loc.id}">
+        <span class="layer-dot ${loc.layer}"></span>
+        <span>${loc.name}</span>
+      </button>
+    `
+    )
+    .join("");
 
-  MAP_LOCATIONS.forEach((loc) => {
-    const icon = L.divIcon({
-      className: "",
-      html: `<div class="hk-pin ${loc.layer}">${loc.symbol}</div>`,
-      iconSize: [32, 32],
-      iconAnchor: [16, 16],
-      popupAnchor: [0, -16]
+  bar.querySelectorAll(".spot-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      focusLocationOnMap(chip.dataset.spotId, false);
     });
-
-    const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${loc.query}`;
-    const popupHtml = `
-      <div class="popup-card">
-        <span class="popup-layer-tag" style="background:${LAYER_COLORS[loc.layer]}">${loc.layerLabel}</span>
-        <h4>${loc.name}</h4>
-        <p>${loc.desc}</p>
-        <a class="popup-gmaps-link" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">
-          開啟 Google Maps 導航 ↗
-        </a>
-      </div>
-    `;
-
-    const marker = L.marker([loc.lat, loc.lng], { icon }).bindPopup(popupHtml);
-    marker.addTo(hkMap);
-    markerMap[loc.id] = { marker, loc };
   });
 }
+
+function updateActiveSpotBanner(loc) {
+  const banner = document.getElementById("map-active-spot-banner");
+  if (!banner || !loc) return;
+  const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${loc.query}`;
+  banner.classList.add("visible");
+  banner.innerHTML = `
+    <div>
+      <strong style="color:${LAYER_COLORS[loc.layer]};">[${loc.layerLabel}] ${loc.name}</strong>
+      <span style="color:#495869;margin-left:0.4rem;">${loc.desc}</span>
+    </div>
+    <a class="btn btn-outline btn-sm" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">
+      Google Maps 導航 ↗
+    </a>
+  `;
+}
+
+function renderGoogleEmbedForLocation(loc, zoom = 16) {
+  const mapEl = document.getElementById("hk-map");
+  if (!mapEl || !loc) return;
+  const searchQuery = decodeURIComponent(loc.query.replace(/\+/g, " "));
+  const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(searchQuery)}&ll=${loc.lat},${loc.lng}&hl=zh-TW&z=${zoom}&output=embed`;
+  mapEl.innerHTML = `<iframe class="gmap-embed-frame" title="Google Maps - ${loc.name}" src="${embedSrc}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  updateActiveSpotBanner(loc);
+}
+
+function enableGoogleEmbedFallback() {
+  if (useEmbedFallback) return;
+  useEmbedFallback = true;
+  hkMap = null;
+  const currentLoc =
+    MAP_LOCATIONS.find((l) => l.id === activeSpotId) || MAP_LOCATIONS[1];
+  renderGoogleEmbedForLocation(currentLoc, 15);
+  renderSpotChips(activeLayer);
+}
+
+// Google Maps JS API auth error hook (auto-switches cleanly to official Google Maps Embed)
+window.gm_authFailure = function () {
+  enableGoogleEmbedFallback();
+};
+
+window.handleGoogleMapsScriptError = function () {
+  enableGoogleEmbedFallback();
+};
+
+window.initMap = function () {
+  const mapEl = document.getElementById("hk-map");
+  if (!mapEl || typeof google === "undefined" || !google.maps) {
+    enableGoogleEmbedFallback();
+    return;
+  }
+
+  try {
+    hkMap = new google.maps.Map(mapEl, {
+      center: { lat: 22.278, lng: 114.165 },
+      zoom: 13,
+      mapTypeControl: false,
+      streetViewControl: false,
+      fullscreenControl: true
+    });
+
+    gInfoWindow = new google.maps.InfoWindow();
+
+    // 12/25 不走回頭路採買動線（黃色虛線）
+    shoppingPolyline = new google.maps.Polyline({
+      path: [
+        { lat: 22.2856, lng: 114.1522 }, // 安記海味
+        { lat: 22.2818, lng: 114.1567 }, // 豐澤萬邦行
+        { lat: 22.2852, lng: 114.1585 }  // ifc 帝苑餅店
+      ],
+      strokeOpacity: 0,
+      icons: [
+        {
+          icon: {
+            path: "M 0,-1 0,1",
+            strokeOpacity: 0.95,
+            strokeColor: LAYER_COLORS.yellow,
+            scale: 3.5
+          },
+          offset: "0",
+          repeat: "14px"
+        }
+      ],
+      map: hkMap
+    });
+
+    // 12/26 龍脊遠足徑稜線段（綠色實線）
+    hikePolyline = new google.maps.Polyline({
+      path: [
+        { lat: 22.2286, lng: 114.2389 }, // 土地灣登山口
+        { lat: 22.2356, lng: 114.2432 }, // 打爛埕頂山
+        { lat: 22.2448, lng: 114.2476 }  // 大浪灣終點
+      ],
+      geodesic: true,
+      strokeColor: LAYER_COLORS.green,
+      strokeOpacity: 0.88,
+      strokeWeight: 4,
+      map: hkMap
+    });
+
+    markerMap = {};
+    MAP_LOCATIONS.forEach((loc) => {
+      const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${loc.query}`;
+      const popupHtml = `
+        <div class="popup-card">
+          <span class="popup-layer-tag" style="background:${LAYER_COLORS[loc.layer]}">${loc.layerLabel}</span>
+          <h4>${loc.name}</h4>
+          <p>${loc.desc}</p>
+          <a class="popup-gmaps-link" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">
+            開啟 Google Maps 導航 ↗
+          </a>
+        </div>
+      `;
+
+      const marker = new google.maps.Marker({
+        position: { lat: loc.lat, lng: loc.lng },
+        map: hkMap,
+        title: loc.name,
+        icon: {
+          url: createSvgMarkerIcon(loc.symbol, LAYER_COLORS[loc.layer]),
+          scaledSize: new google.maps.Size(34, 34),
+          anchor: new google.maps.Point(17, 17)
+        }
+      });
+
+      marker.addListener("click", () => {
+        activeSpotId = loc.id;
+        gInfoWindow.setContent(popupHtml);
+        gInfoWindow.open(hkMap, marker);
+        updateActiveSpotBanner(loc);
+        renderSpotChips(activeLayer);
+      });
+
+      markerMap[loc.id] = { marker, loc, popupHtml };
+    });
+
+    googleMapReady = true;
+    renderSpotChips(activeLayer);
+  } catch (_) {
+    enableGoogleEmbedFallback();
+  }
+};
 
 function filterMapLayer(layer) {
   activeLayer = layer;
@@ -705,59 +817,101 @@ function filterMapLayer(layer) {
     btn.classList.toggle("active", btn.dataset.layer === layer);
   });
 
-  if (!hkMap) return;
+  const matchingSpots =
+    layer === "all"
+      ? MAP_LOCATIONS
+      : MAP_LOCATIONS.filter((l) => l.layer === layer);
 
-  const visibleLatLngs = [];
+  if (matchingSpots.length > 0 && !matchingSpots.some((l) => l.id === activeSpotId)) {
+    activeSpotId = matchingSpots[0].id;
+  }
+
+  renderSpotChips(layer);
+
+  if (useEmbedFallback || !hkMap) {
+    const targetLoc =
+      MAP_LOCATIONS.find((l) => l.id === activeSpotId) || matchingSpots[0];
+    if (targetLoc) {
+      renderGoogleEmbedForLocation(targetLoc, layer === "all" ? 14 : 15);
+    }
+    return;
+  }
+
+  const bounds = new google.maps.LatLngBounds();
+  let count = 0;
 
   Object.values(markerMap).forEach(({ marker, loc }) => {
     const show = layer === "all" || loc.layer === layer;
+    marker.setMap(show ? hkMap : null);
     if (show) {
-      if (!hkMap.hasLayer(marker)) marker.addTo(hkMap);
-      visibleLatLngs.push([loc.lat, loc.lng]);
-    } else if (hkMap.hasLayer(marker)) {
-      hkMap.removeLayer(marker);
+      bounds.extend({ lat: loc.lat, lng: loc.lng });
+      count++;
     }
   });
 
   if (shoppingPolyline) {
-    if (layer === "all" || layer === "yellow") {
-      if (!hkMap.hasLayer(shoppingPolyline)) shoppingPolyline.addTo(hkMap);
-    } else if (hkMap.hasLayer(shoppingPolyline)) {
-      hkMap.removeLayer(shoppingPolyline);
-    }
+    shoppingPolyline.setMap(layer === "all" || layer === "yellow" ? hkMap : null);
   }
 
   if (hikePolyline) {
-    if (layer === "all" || layer === "green") {
-      if (!hkMap.hasLayer(hikePolyline)) hikePolyline.addTo(hkMap);
-    } else if (hkMap.hasLayer(hikePolyline)) {
-      hkMap.removeLayer(hikePolyline);
-    }
+    hikePolyline.setMap(layer === "all" || layer === "green" ? hkMap : null);
   }
 
-  if (visibleLatLngs.length > 0) {
-    const bounds = L.latLngBounds(visibleLatLngs);
-    hkMap.fitBounds(bounds, { padding: [42, 42], maxZoom: 16 });
+  if (gInfoWindow) {
+    gInfoWindow.close();
+  }
+
+  if (count > 0) {
+    hkMap.fitBounds(bounds);
+    const listener = google.maps.event.addListener(hkMap, "idle", () => {
+      if (hkMap.getZoom() > 16) hkMap.setZoom(16);
+      google.maps.event.removeListener(listener);
+    });
   }
 }
 
-function focusLocationOnMap(locationId) {
+function focusLocationOnMap(locationId, shouldScroll = true) {
+  const targetLoc = MAP_LOCATIONS.find((l) => l.id === locationId);
+  if (!targetLoc) return;
+
+  activeSpotId = locationId;
+
+  if (activeLayer !== "all" && activeLayer !== targetLoc.layer) {
+    activeLayer = "all";
+    document.querySelectorAll(".layer-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.layer === "all");
+    });
+    if (!useEmbedFallback && hkMap) {
+      Object.values(markerMap).forEach(({ marker }) => marker.setMap(hkMap));
+      if (shoppingPolyline) shoppingPolyline.setMap(hkMap);
+      if (hikePolyline) hikePolyline.setMap(hkMap);
+    }
+  }
+
+  renderSpotChips(activeLayer);
+
+  if (shouldScroll) {
+    const mapSection = document.getElementById("map-section");
+    if (mapSection) {
+      mapSection.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  if (useEmbedFallback || !hkMap) {
+    renderGoogleEmbedForLocation(targetLoc, 16);
+    return;
+  }
+
   const entry = markerMap[locationId];
-  if (!entry || !hkMap) return;
-
-  if (activeLayer !== "all" && activeLayer !== entry.loc.layer) {
-    filterMapLayer("all");
-  }
-
-  const mapSection = document.getElementById("map-section");
-  if (mapSection) {
-    mapSection.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
+  if (!entry) return;
 
   setTimeout(() => {
-    hkMap.setView([entry.loc.lat, entry.loc.lng], 16, { animate: true });
-    entry.marker.openPopup();
-  }, 320);
+    hkMap.panTo({ lat: entry.loc.lat, lng: entry.loc.lng });
+    hkMap.setZoom(16);
+    gInfoWindow.setContent(entry.popupHtml);
+    gInfoWindow.open(hkMap, entry.marker);
+    updateActiveSpotBanner(entry.loc);
+  }, shouldScroll ? 280 : 0);
 }
 
 /* Export .ics Calendar File for Companions */
@@ -807,7 +961,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initChecklist();
   renderItinerary("all");
-  initLeafletMap();
+  renderSpotChips("all");
+
+  // Safety timeout: if Google Maps JS SDK doesn't finish loading in 4s, render Google Maps official Embed automatically
+  setTimeout(() => {
+    if (!googleMapReady && !useEmbedFallback) {
+      enableGoogleEmbedFallback();
+    }
+  }, 4000);
 
   // Day Tab Buttons
   document.querySelectorAll(".day-tab").forEach((btn) => {

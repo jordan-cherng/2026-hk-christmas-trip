@@ -916,14 +916,76 @@ a:hover {
 
 #hk-map {
   width: 100%;
-  height: 490px;
-  z-index: 1;
+  height: 500px;
+  position: relative;
+  background: var(--bg-subtle);
+}
+
+.gmap-embed-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 @media (max-width: 640px) {
   #hk-map {
-    height: 390px;
+    height: 400px;
   }
+}
+
+.spot-chips-bar {
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  max-height: 138px;
+  overflow-y: auto;
+}
+
+.spot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.spot-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.spot-chip.active {
+  background: var(--bg-ink);
+  color: #FFFFFF;
+  border-color: var(--bg-ink);
+}
+
+.map-active-spot-banner {
+  padding: 0.7rem 1.25rem;
+  background: var(--accent-gold-light);
+  border-top: 1px solid #E5CFA2;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+}
+
+.map-active-spot-banner.visible {
+  display: flex;
 }
 
 .map-legend-footer {
@@ -938,40 +1000,11 @@ a:hover {
   gap: 0.5rem;
 }
 
-/* Custom Leaflet Markers & Popups */
-.hk-pin {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 0.8rem;
-  border: 2.5px solid #FFFFFF;
-  box-shadow: 0 3px 10px rgba(18, 33, 50, 0.32);
-  transition: transform 0.15s ease;
-}
-
-.hk-pin:hover {
-  transform: scale(1.12);
-}
-
-.hk-pin.red { background: var(--layer-red); }
-.hk-pin.blue { background: var(--layer-blue); }
-.hk-pin.green { background: var(--layer-green); }
-.hk-pin.yellow { background: var(--layer-yellow); }
-
-.leaflet-popup-content-wrapper {
-  border-radius: 12px;
-  box-shadow: var(--shadow-md);
-  font-family: var(--font-sans);
-}
-
+/* Google Maps InfoWindow Content */
 .popup-card {
-  padding: 0.15rem 0;
-  min-width: 210px;
+  padding: 0.2rem 0.15rem;
+  max-width: 260px;
+  font-family: var(--font-sans);
 }
 
 .popup-layer-tag {

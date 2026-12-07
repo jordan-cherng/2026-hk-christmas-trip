@@ -21,5 +21,5 @@
 
 - `index.html`：主頁面（含航班住宿總覽、搶位倒數、萬豪金殿憑證、每日行程切換、四色圖層地圖、採買與健行動線指引）
 - `styles.css`：版面與響應式設計樣式
-- `app.js`：即時倒數計時、Leaflet 四色互動地圖、行前待辦勾選儲存 (LocalStorage) 與 `.ics` 行事曆匯出
+- `app.js`：即時倒數計時、Google Maps 四色圖層互動地圖、行前待辦勾選儲存 (LocalStorage) 與 `.ics` 行事曆匯出
 - `data/itinerary.json`：完整結構化行程 JSON 規格檔
