@@ -31,6 +31,14 @@
   },
   "confirmed_reservations": [
     {
+      "venue": "Yardbird（上環）",
+      "award": "米其林一星現代日式串燒",
+      "datetime": "2026-12-24 20:45",
+      "location": "上環永樂街 154–158 號地下 (154 Wing Lok Street, Sheung Wan)",
+      "platform": "Tock",
+      "booking_ref": "Tock Email Confirmed (20:45)"
+    },
+    {
       "venue": "萬豪金殿 (Man Ho Chinese Restaurant)",
       "award": "米其林一星粵菜",
       "datetime": "2026-12-25 18:00–20:30",
@@ -43,17 +51,17 @@
     {
       "id": "book-yardbird",
       "task": "搶訂 Yardbird 上環 12/24 平安夜晚餐",
-      "trigger_time": "2026-12-09 23:50 (12/10 00:00 放位)",
-      "trigger_iso": "2026-12-09T23:50:00+08:00",
-      "release_iso": "2026-12-10T00:00:00+08:00",
+      "status": "completed",
+      "confirmed_datetime": "2026-12-24 20:45",
       "platform": "Tock",
       "booking_url": "https://www.exploretock.com/yardbirdhongkong",
-      "note": "現已開放提前 14 天於 00:00 (UTC+8) 線上訂位（1–8 人，保留 15 分鐘，限時 90 分鐘），亦保留現場 Walk-in；12/25 公休、12/24 正常營業",
+      "note": "已於 12/10 00:01 完成 Tock 線上訂位並收到確認信（桌位保留 15 分鐘，用餐時間 90 分鐘）",
       "must_order": ["本地三黃雞炭火串燒", "KFC 炸雞天婦羅", "甜玉米天婦羅", "特調調酒"]
     },
     {
       "id": "book-bigjj",
       "task": "搶訂珍姐海鮮火鍋 12/26 晚市",
+      "status": "pending",
       "trigger_time": "2026-12-11 23:50 (12/12 00:00 放位)",
       "trigger_iso": "2026-12-11T23:50:00+08:00",
       "release_iso": "2026-12-12T00:00:00+08:00",
@@ -65,12 +73,14 @@
     {
       "id": "order-palmier",
       "task": "帝苑餅店蝴蝶酥線上預購",
+      "status": "pending",
       "target_location": "中環 ifc mall 1樓專櫃 (Kiosk LA7)",
       "pickup_date": "2026-12-25 下午"
     },
     {
       "id": "confirm-inbody",
       "task": "InBody H30 庫存與自取確認",
+      "status": "pending",
       "target_location": "豐澤萬邦行店 (中環皇后大道中33號地下)",
       "spec_model": "InBody Dial H30NWi"
     }
@@ -101,11 +111,12 @@
         },
         {
           "time": "20:45–22:30",
-          "title": "晚餐：Yardbird（上環）",
-          "category": "美食",
+          "title": "晚餐：Yardbird（上環）（已確認訂位）",
+          "category": "米其林美食",
           "category_type": "food",
           "map_id": "yardbird",
-          "details": "米其林一星現代日式串燒居酒屋：炭火本地三黃雞串燒、炸雞天婦羅、甜玉米天婦羅與特調調酒。可於 12/09 23:50 透過 Tock 搶訂 14 天前線上席位，或晚間 20:45 避開首輪尖峰現場候位。"
+          "badge_confirmed": "Tock 已確認 · 20:45",
+          "details": "米其林一星現代日式串燒居酒屋（Tock 20:45 訂位已確認，桌位保留 15 分鐘、用餐限時 90 分鐘）：炭火本地三黃雞串燒、炸雞天婦羅、甜玉米天婦羅與特調調酒。"
         },
         {
           "time": "22:30–23:30",

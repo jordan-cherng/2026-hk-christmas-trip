@@ -107,37 +107,11 @@
           <span class="section-kicker">RESERVATIONS &amp; ACTION ITEMS</span>
           <h2 class="section-title" id="heading-actions">預約搶訂倒數、確認憑證與待辦清單</h2>
         </div>
-        <p class="section-desc">兩大名店皆為提前 14 天午夜 00:00 (UTC+8) 放位，建議提前 10 分鐘登入待命</p>
+        <p class="section-desc">Yardbird 與萬豪金殿皆已確認訂位；下一場搶位目標為 12/11 23:50 珍姐海鮮火鍋</p>
       </div>
 
       <div class="action-grid">
-        <!-- Card 1: Yardbird Countdown -->
-        <article class="action-card">
-          <div class="action-card-top">
-            <span class="status-tag urgent">🔥 12/09 23:50 搶位待命</span>
-            <h3>Yardbird（上環）12/24 平安夜晚餐</h3>
-            <div class="countdown-box">
-              <div class="countdown-label">距離 12/09 23:50<br />(12/10 00:00 放位)</div>
-              <div class="countdown-timer" id="countdown-yardbird">計算中...</div>
-            </div>
-            <p class="action-details">
-              <strong>規則更新：</strong>官方 Tock 現開放<strong>提前 14 天於 00:00 (台灣/香港時間)</strong> 線上預約 1–8 人（保留 15 分鐘、限時 90 分鐘），現場亦留 Walk-in 席位。12/25 公休，12/24 正常營業。
-            </p>
-            <div class="must-order-list">
-              <span class="dish-chip">三黃雞炭火串燒</span>
-              <span class="dish-chip">炸雞天婦羅</span>
-              <span class="dish-chip">玉米天婦羅</span>
-              <span class="dish-chip">特調調酒</span>
-            </div>
-          </div>
-          <div class="action-card-footer">
-            <a href="https://www.exploretock.com/yardbirdhongkong" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="btn-book-yardbird">
-              前往 Tock 訂位頁 ↗
-            </a>
-          </div>
-        </article>
-
-        <!-- Card 2: BIG JJ Countdown -->
+        <!-- Card 1: BIG JJ Countdown (Next Urgent Target) -->
         <article class="action-card">
           <div class="action-card-top">
             <span class="status-tag urgent">🍲 12/11 23:50 搶位待命</span>
@@ -158,6 +132,36 @@
           <div class="action-card-footer">
             <a href="https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="btn-book-bigjj">
               前往 inline 訂位頁 ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Yardbird Confirmed Voucher -->
+        <article class="action-card">
+          <div class="action-card-top">
+            <span class="status-tag confirmed">✓ 已確認訂位 · 米其林一星</span>
+            <h3>Yardbird（上環）12/24 平安夜晚餐</h3>
+            <div class="voucher-code-box">
+              <div>
+                <span style="font-size:0.72rem;color:#6E7D8E;display:block;">預約狀態 BOOKING STATUS</span>
+                <span class="voucher-code">Tock 已確認 · 12/24 20:45</span>
+              </div>
+            </div>
+            <p class="action-details">
+              <strong>用餐時間：</strong>2026-12-24 (四) 20:45（桌位保留 15 分鐘、限時 90 分鐘）<br />
+              <strong>確認憑證：</strong>Tock 訂位確認 Email 已收（已同步 Google Calendar）<br />
+              <strong>餐廳位置：</strong>上環永樂街 154–158 號地下
+            </p>
+            <div class="must-order-list">
+              <span class="dish-chip">三黃雞炭火串燒</span>
+              <span class="dish-chip">炸雞天婦羅</span>
+              <span class="dish-chip">玉米天婦羅</span>
+              <span class="dish-chip">特調調酒</span>
+            </div>
+          </div>
+          <div class="action-card-footer">
+            <a href="https://www.google.com/maps/search/?api=1&query=Yardbird+154-158+Wing+Lok+Street+Sheung+Wan+Hong+Kong" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="btn-gmaps-yardbird">
+              Google Maps 導航 ↗
             </a>
           </div>
         </article>
@@ -192,14 +196,14 @@
       <div class="checklist-panel">
         <div class="checklist-header">
           <h3>📋 行前預購與庫存確認清單（點擊打勾自動儲存進度）</h3>
-          <span class="checklist-progress" id="checklist-progress">已完成 0 / 4 項</span>
+          <span class="checklist-progress" id="checklist-progress">已完成 1 / 4 項</span>
         </div>
         <div class="checklist-items">
-          <label class="check-item">
-            <input type="checkbox" class="js-check-input" data-task-id="book-yardbird" id="chk-yardbird" />
+          <label class="check-item done">
+            <input type="checkbox" class="js-check-input" data-task-id="book-yardbird" id="chk-yardbird" checked />
             <span>
-              <span class="check-title">12/09 23:50 搶訂 Yardbird 上環（12/24 20:45 晚餐）</span>
-              <span class="check-sub">Tock 平台 12/10 00:00 準時釋出 14 天後座位</span>
+              <span class="check-title">搶訂 Yardbird 上環（12/24 20:45 平安夜晚餐）</span>
+              <span class="check-sub">✅ Tock 訂位成功，確認信已收（桌位保留 15 分鐘）</span>
             </span>
           </label>
           <label class="check-item">

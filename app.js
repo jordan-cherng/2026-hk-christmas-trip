@@ -51,11 +51,12 @@ const ITINERARY_DATA = {
         },
         {
           time: "20:45–22:30",
-          title: "晚餐：Yardbird（上環）",
-          category: "美食",
+          title: "晚餐：Yardbird（上環）（已確認訂位）",
+          category: "米其林美食",
           catClass: "food",
           mapId: "yardbird",
-          details: "米其林一星現代日式串燒：本地三黃雞炭火串燒、炸雞天婦羅 (KFC)、甜玉米天婦羅、特調調酒。\n💡 訂位更新：官方 Tock 現開放提前 14 天（12/09 23:50 待命、12/10 00:00 放位）線上預約 1–8 人席位；現場亦保留 Walk-in 名額，20:45 可避開首輪尖峰。"
+          confirmedRef: "Tock 已確認 · 20:45",
+          details: "米其林一星現代日式串燒（已透過 Tock 完成 20:45 預約並收到確認信；桌位保留 15 分鐘、用餐時間 90 分鐘）。必點：本地三黃雞炭火串燒、炸雞天婦羅 (KFC)、甜玉米天婦羅、特調調酒。"
         },
         {
           time: "22:30–23:30",
@@ -225,11 +226,11 @@ const MAP_LOCATIONS = [
     id: "yardbird",
     name: "Yardbird（上環）",
     layer: "red",
-    layerLabel: "重點名店 · Day 1 晚餐",
+    layerLabel: "已確認訂位 · Day 1 晚餐",
     symbol: "串",
     lat: 22.2869,
     lng: 114.1488,
-    desc: "上環永樂街 154-158 號地下｜米其林一星炭火雞串燒、炸雞天婦羅（12/24 20:45）",
+    desc: "上環永樂街 154-158 號地下｜12/24 20:45 Tock 已確認訂位（保留 15 分鐘），米其林一星炭火雞串燒",
     query: "Yardbird+154-158+Wing+Lok+Street+Sheung+Wan+Hong+Kong"
   },
   {
@@ -509,14 +510,16 @@ function updateCountdowns() {
 }
 
 /* Interactive Checklist Persistence */
-const CHECKLIST_STORAGE_KEY = "hk2026_christmas_checklist_v1";
+const CHECKLIST_STORAGE_KEY = "hk2026_christmas_checklist_v2";
 
 function initChecklist() {
   let saved = {};
   try {
-    saved = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || "{}");
+    const prev = JSON.parse(localStorage.getItem("hk2026_christmas_checklist_v1") || "{}");
+    const curr = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || "{}");
+    saved = { ...prev, "book-yardbird": true, ...curr };
   } catch (_) {
-    saved = {};
+    saved = { "book-yardbird": true };
   }
 
   const checkboxes = document.querySelectorAll(".js-check-input");
@@ -539,8 +542,8 @@ function initChecklist() {
 
   checkboxes.forEach((cb) => {
     const key = cb.dataset.taskId;
-    if (saved[key]) {
-      cb.checked = true;
+    if (typeof saved[key] === "boolean") {
+      cb.checked = saved[key];
     }
     cb.addEventListener("change", () => {
       saved[key] = cb.checked;
@@ -922,22 +925,31 @@ function downloadBookingIcs() {
     "PRODID:-//2026 HK Christmas Trip//Booking Reminders//ZH",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    "UID:yardbird-20261209@hk-christmas-trip",
-    "DTSTAMP:20261207T120000Z",
-    "DTSTART:20261209T155000Z",
-    "DTEND:20261209T161500Z",
-    "SUMMARY:搶訂 Yardbird 香港上環 (12/24 平安夜晚餐)",
-    "LOCATION:https://www.exploretock.com/yardbirdhongkong",
-    "DESCRIPTION:提前 14 天於 12/10 00:00 (UTC+8) 開放 12/24 訂位。Tock: https://www.exploretock.com/yardbirdhongkong",
-    "END:VEVENT",
-    "BEGIN:VEVENT",
     "UID:bigjj-20261211@hk-christmas-trip",
-    "DTSTAMP:20261207T120000Z",
+    "DTSTAMP:20261209T160800Z",
     "DTSTART:20261211T155000Z",
     "DTEND:20261211T161500Z",
     "SUMMARY:搶訂 珍姐海鮮火鍋 BIG JJ (12/26 晚市)",
     "LOCATION:https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk",
     "DESCRIPTION:12/12 00:00 放位 (訂金 HK$500/位)。必點：胡椒豬骨蜆煲、鮮切本地黃牛、時令海鮮拼盤。",
+    "END:VEVENT",
+    "BEGIN:VEVENT",
+    "UID:yardbird-dinner-20261224@hk-christmas-trip",
+    "DTSTAMP:20261209T160800Z",
+    "DTSTART:20261224T124500Z",
+    "DTEND:20261224T141500Z",
+    "SUMMARY:晚餐：Yardbird 上環（Tock 已確認訂位）",
+    "LOCATION:Yardbird, 154-158 Wing Lok Street, Sheung Wan, Hong Kong",
+    "DESCRIPTION:20:45 已確認訂位（桌位保留 15 分鐘，用餐限時 90 分鐘）。必點：三黃雞炭火串燒、炸雞天婦羅、甜玉米天婦羅。",
+    "END:VEVENT",
+    "BEGIN:VEVENT",
+    "UID:manho-dinner-20261225@hk-christmas-trip",
+    "DTSTAMP:20261209T160800Z",
+    "DTSTART:20261225T100000Z",
+    "DTEND:20261225T123000Z",
+    "SUMMARY:晚餐：萬豪金殿 Man Ho（已確認訂位 HKGDT-5MK4AFPMWE7E）",
+    "LOCATION:JW Marriott Hotel Hong Kong 3/F, Pacific Place, 88 Queensway, Admiralty",
+    "DESCRIPTION:預訂號：HKGDT-5MK4AFPMWE7E（4 位成人，飯店 3 樓米其林一星粵菜）。",
     "END:VEVENT",
     "END:VCALENDAR"
   ].join("\r\n");
@@ -951,7 +963,7 @@ function downloadBookingIcs() {
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
-  showToast("已下載訂位提醒行事曆 (.ics)");
+  showToast("已下載訂位與搶位提醒行事曆 (.ics)");
 }
 
 /* Initialization */
