@@ -165,7 +165,7 @@ const ITINERARY_DATA = {
           category: "美食",
           catClass: "food",
           mapId: "big-jj",
-          details: "中環遮打道 10 號太子大廈地庫人氣打邊爐（12/11 23:50 於 inline 搶訂）。必點：胡椒豬骨蜆煲、鮮切本地黃牛（封門柳／扇牯牛）、時令海鮮拼盤。"
+          details: "中環遮打道 10 號太子大廈地庫人氣打邊爐（12/12 23:50 於 inline 搶訂）。必點：胡椒豬骨蜆煲、鮮切本地黃牛（封門柳／扇牯牛）、時令海鮮拼盤。"
         }
       ]
     },
@@ -252,7 +252,7 @@ const MAP_LOCATIONS = [
     symbol: "鍋",
     lat: 22.2815,
     lng: 114.1592,
-    desc: "中環遮打道 10 號太子大廈地庫｜胡椒豬骨蜆煲、手切本地黃牛（12/11 23:50 inline 搶訂）",
+    desc: "中環遮打道 10 號太子大廈地庫｜胡椒豬骨蜆煲、手切本地黃牛（12/12 23:50 inline 搶訂）",
     query: "Big+JJ+Seafood+Hotpot+Prince's+Building+Central+Hong+Kong"
   },
   {
@@ -486,7 +486,7 @@ function updateCountdowns() {
     },
     {
       elId: "countdown-bigjj",
-      targetIso: "2026-12-11T23:50:00+08:00",
+      targetIso: "2026-12-12T23:50:00+08:00",
       doneText: "已開放 inline 訂位！"
     }
   ];
@@ -925,13 +925,13 @@ function downloadBookingIcs() {
     "PRODID:-//2026 HK Christmas Trip//Booking Reminders//ZH",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    "UID:bigjj-20261211@hk-christmas-trip",
-    "DTSTAMP:20261209T160800Z",
-    "DTSTART:20261211T155000Z",
-    "DTEND:20261211T161500Z",
+    "UID:bigjj-20261212@hk-christmas-trip",
+    "DTSTAMP:20261211T172800Z",
+    "DTSTART:20261212T155000Z",
+    "DTEND:20261212T161500Z",
     "SUMMARY:搶訂 珍姐海鮮火鍋 BIG JJ (12/26 晚市)",
     "LOCATION:https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk",
-    "DESCRIPTION:12/12 00:00 放位 (訂金 HK$500/位)。必點：胡椒豬骨蜆煲、鮮切本地黃牛、時令海鮮拼盤。",
+    "DESCRIPTION:inline 含當日共 14 天，12/13 00:00 開放 12/26 訂位 (訂金 HK$500/位)。必點：胡椒豬骨蜆煲、鮮切本地黃牛、時令海鮮拼盤。",
     "END:VEVENT",
     "BEGIN:VEVENT",
     "UID:yardbird-dinner-20261224@hk-christmas-trip",

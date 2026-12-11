@@ -18,7 +18,7 @@
 |---|---|---|---|
 | **Yardbird（上環）** | 12/24 (四) 20:45 | ✅ **已完成訂位**（確認信已收） | [Tock](https://www.exploretock.com/yardbirdhongkong) |
 | **萬豪金殿 (Man Ho)** | 12/25 (五) 18:00 | ✅ **已完成訂位**（`HKGDT-5MK4AFPMWE7E`） | 飯店直訂 |
-| **珍姐海鮮火鍋 (BIG JJ)** | 12/26 (六) 18:00 / 20:30 | ⏳ **2026-12-11 23:50** (12/12 00:00 放位) | [inline](https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk) |
+| **珍姐海鮮火鍋 (BIG JJ)** | 12/26 (六) 18:00 / 20:30 | ⏳ **2026-12-12 23:50** (12/13 00:00 放位) | [inline](https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk) |
 
 ## 檔案結構
 
