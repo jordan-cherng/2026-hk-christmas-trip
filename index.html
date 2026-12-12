@@ -42,7 +42,7 @@
 
       <div class="hero-actions">
         <a href="#schedule-section" class="btn btn-primary" id="hero-btn-schedule">瀏覽 4 日行程表</a>
-        <button type="button" class="btn btn-ghost-light" id="btn-download-ics">📅 匯出搶訂提醒 (.ics)</button>
+        <button type="button" class="btn btn-ghost-light" id="btn-download-ics">📅 匯出餐廳訂位行事曆 (.ics)</button>
         <a href="data/itinerary.json" download="2026-hk-christmas-itinerary.json" class="btn btn-ghost-light" id="hero-btn-json">下載 JSON 規格檔</a>
       </div>
 
@@ -104,43 +104,18 @@
     <section id="actions-section" aria-labelledby="heading-actions">
       <div class="section-header">
         <div>
-          <span class="section-kicker">RESERVATIONS &amp; ACTION ITEMS</span>
-          <h2 class="section-title" id="heading-actions">預約搶訂倒數、確認憑證與待辦清單</h2>
+          <span class="section-kicker">CONFIRMED RESERVATIONS &amp; ACTION ITEMS</span>
+          <h2 class="section-title" id="heading-actions">已確認餐廳憑證與行前採買清單</h2>
         </div>
-        <p class="section-desc">Yardbird 與萬豪金殿皆已確認訂位；下一場搶位目標為 12/12 (六) 23:50 珍姐海鮮火鍋</p>
+        <p class="section-desc">三大重點晚餐（Yardbird、萬豪金殿、珍姐海鮮火鍋）已全數完成訂位！</p>
       </div>
 
       <div class="action-grid">
-        <!-- Card 1: BIG JJ Countdown (Next Urgent Target) -->
-        <article class="action-card">
-          <div class="action-card-top">
-            <span class="status-tag urgent">🍲 12/12 (六) 23:50 搶位待命</span>
-            <h3>珍姐海鮮火鍋 (BIG JJ) 12/26 晚市</h3>
-            <div class="countdown-box">
-              <div class="countdown-label">距離 12/12 23:50<br />(12/13 00:00 放位)</div>
-              <div class="countdown-timer" id="countdown-bigjj">計算中...</div>
-            </div>
-            <p class="action-details">
-              <strong>放位規則修正：</strong>inline「開放 14 天內」為<strong>含當日起算 14 天（當日 + 13 天）</strong>，故 12/12 開放至 12/25，<strong>12/13 00:00 才會開放 12/26</strong>！訂金 HK$500／位（留枱 10 分鐘）。
-            </p>
-            <div class="must-order-list">
-              <span class="dish-chip">胡椒豬骨蜆煲(建議備註預留)</span>
-              <span class="dish-chip">鮮切黃牛(封門柳/扇牯牛)</span>
-              <span class="dish-chip">時令海鮮拼盤</span>
-            </div>
-          </div>
-          <div class="action-card-footer">
-            <a href="https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="btn-book-bigjj">
-              前往 inline 訂位頁 ↗
-            </a>
-          </div>
-        </article>
-
-        <!-- Card 2: Yardbird Confirmed Voucher -->
+        <!-- Card 1: Day 1 Yardbird Confirmed Voucher -->
         <article class="action-card">
           <div class="action-card-top">
             <span class="status-tag confirmed">✓ 已確認訂位 · 米其林一星</span>
-            <h3>Yardbird（上環）12/24 平安夜晚餐</h3>
+            <h3>Day 1｜Yardbird（上環）平安夜晚餐</h3>
             <div class="voucher-code-box">
               <div>
                 <span style="font-size:0.72rem;color:#6E7D8E;display:block;">預約狀態 BOOKING STATUS</span>
@@ -166,11 +141,11 @@
           </div>
         </article>
 
-        <!-- Card 3: Man Ho Confirmed Voucher -->
+        <!-- Card 2: Day 2 Man Ho Confirmed Voucher -->
         <article class="action-card">
           <div class="action-card-top">
             <span class="status-tag confirmed">✓ 已確認訂位 · 米其林一星</span>
-            <h3>萬豪金殿 (Man Ho) 12/25 聖誕晚宴</h3>
+            <h3>Day 2｜萬豪金殿 (Man Ho) 聖誕晚宴</h3>
             <div class="voucher-code-box">
               <div>
                 <span style="font-size:0.72rem;color:#6E7D8E;display:block;">預約確認號 BOOKING REF</span>
@@ -190,13 +165,42 @@
             </a>
           </div>
         </article>
+
+        <!-- Card 3: Day 3 BIG JJ Confirmed Voucher -->
+        <article class="action-card">
+          <div class="action-card-top">
+            <span class="status-tag confirmed">✓ 已確認訂位 · 限量食材已預留</span>
+            <h3>Day 3｜珍姐海鮮火鍋 (BIG JJ) 12/26 晚市</h3>
+            <div class="voucher-code-box">
+              <div>
+                <span style="font-size:0.72rem;color:#6E7D8E;display:block;">預約狀態 BOOKING STATUS</span>
+                <span class="voucher-code">inline 已確認 · 12/26 晚市</span>
+              </div>
+            </div>
+            <p class="action-details">
+              <strong>用餐日期：</strong>2026-12-26 (六) 晚市（留枱 10 分鐘、用餐時間 150 分鐘）<br />
+              <strong>已預訂品項：</strong><strong>胡椒豬骨蜆煲</strong>、<strong>鮮切封門柳</strong><br />
+              <strong>餐廳位置：</strong>中環遮打道 10 號太子大廈地庫（港鐵中環站 K 出口）
+            </p>
+            <div class="must-order-list">
+              <span class="dish-chip">✓ 已預訂：胡椒豬骨蜆煲</span>
+              <span class="dish-chip">✓ 已預訂：封門柳</span>
+              <span class="dish-chip">加點推薦：扇牯牛／時令海鮮</span>
+            </div>
+          </div>
+          <div class="action-card-footer">
+            <a href="https://www.google.com/maps/search/?api=1&query=Big+JJ+Seafood+Hotpot+Prince's+Building+Central+Hong+Kong" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" id="btn-gmaps-bigjj">
+              Google Maps 導航 ↗
+            </a>
+          </div>
+        </article>
       </div>
 
       <!-- Interactive Pre-Trip Checklist -->
       <div class="checklist-panel">
         <div class="checklist-header">
           <h3>📋 行前預購與庫存確認清單（點擊打勾自動儲存進度）</h3>
-          <span class="checklist-progress" id="checklist-progress">已完成 1 / 4 項</span>
+          <span class="checklist-progress" id="checklist-progress">已完成 2 / 4 項</span>
         </div>
         <div class="checklist-items">
           <label class="check-item done">
@@ -206,11 +210,11 @@
               <span class="check-sub">✅ Tock 訂位成功，確認信已收（桌位保留 15 分鐘）</span>
             </span>
           </label>
-          <label class="check-item">
-            <input type="checkbox" class="js-check-input" data-task-id="book-bigjj" id="chk-bigjj" />
+          <label class="check-item done">
+            <input type="checkbox" class="js-check-input" data-task-id="book-bigjj" id="chk-bigjj" checked />
             <span>
-              <span class="check-title">12/12 (六) 23:50 搶訂 珍姐海鮮火鍋（12/26 晚市）</span>
-              <span class="check-sub">inline 含當日共 14 天，於 12/13 00:00 準時開放 12/26（訂金 HK$500/位）</span>
+              <span class="check-title">搶訂 珍姐海鮮火鍋（12/26 晚市）</span>
+              <span class="check-sub">✅ inline 訂位成功，已預訂胡椒豬骨蜆煲與封門柳（留枱 10 分鐘）</span>
             </span>
           </label>
           <label class="check-item">

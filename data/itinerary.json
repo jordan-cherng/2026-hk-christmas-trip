@@ -45,6 +45,15 @@
       "location": "香港JW萬豪酒店 3 樓",
       "party_size": "4 位",
       "booking_ref": "HKGDT-5MK4AFPMWE7E"
+    },
+    {
+      "venue": "珍姐海鮮火鍋飯店 (BIG JJ Seafood Hotpot)",
+      "award": "中環超高人氣港式火鍋",
+      "datetime": "2026-12-26 晚市",
+      "location": "中環遮打道 10 號太子大廈地庫 (Basement, Prince's Building, Central)",
+      "platform": "inline",
+      "booking_ref": "inline Confirmed",
+      "pre_ordered": ["胡椒豬骨蜆煲", "鮮切本地黃牛(封門柳)"]
     }
   ],
   "action_items": [
@@ -61,13 +70,12 @@
     {
       "id": "book-bigjj",
       "task": "搶訂珍姐海鮮火鍋 12/26 晚市",
-      "status": "pending",
-      "trigger_time": "2026-12-12 23:50 (12/13 00:00 放位，inline 含當日共 14 天)",
-      "trigger_iso": "2026-12-12T23:50:00+08:00",
-      "release_iso": "2026-12-13T00:00:00+08:00",
+      "status": "completed",
+      "confirmed_datetime": "2026-12-26 晚市",
       "platform": "inline",
       "booking_url": "https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk",
       "deposit": "HK$500/位",
+      "pre_ordered": ["胡椒豬骨蜆煲", "封門柳"],
       "must_order": ["胡椒豬骨蜆煲", "鮮切本地黃牛(封門柳/扇牯牛)", "時令海鮮拼盤"]
     },
     {
@@ -221,11 +229,12 @@
         },
         {
           "time": "18:00 或 20:30",
-          "title": "晚餐：珍姐海鮮火鍋飯店（BIG JJ Seafood）",
-          "category": "美食",
+          "title": "晚餐：珍姐海鮮火鍋飯店（BIG JJ Seafood）（已確認訂位）",
+          "category": "人氣火鍋",
           "category_type": "food",
           "map_id": "big-jj",
-          "details": "中環遮打道 10 號太子大廈地庫超高人氣港式火鍋（12/11 23:50 於 inline 搶訂）。必點：胡椒豬骨蜆煲、鮮切本地黃牛（封門柳／扇牯牛）、時令海鮮拼盤。"
+          "badge_confirmed": "inline 已確認 · 已預訂蜆煲&封門柳",
+          "details": "中環遮打道 10 號太子大廈地庫超高人氣港式火鍋（inline 已確認訂位，留枱 10 分鐘、用餐限時 150 分鐘）。已預訂：胡椒豬骨蜆煲、鮮切本地黃牛（封門柳）；現場可加點扇牯牛、時令海鮮拼盤。"
         }
       ]
     },

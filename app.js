@@ -161,11 +161,12 @@ const ITINERARY_DATA = {
         },
         {
           time: "18:00 或 20:30",
-          title: "晚餐：珍姐海鮮火鍋飯店（BIG JJ Seafood）",
-          category: "美食",
+          title: "晚餐：珍姐海鮮火鍋飯店（BIG JJ Seafood）（已確認訂位）",
+          category: "人氣火鍋",
           catClass: "food",
           mapId: "big-jj",
-          details: "中環遮打道 10 號太子大廈地庫人氣打邊爐（12/12 23:50 於 inline 搶訂）。必點：胡椒豬骨蜆煲、鮮切本地黃牛（封門柳／扇牯牛）、時令海鮮拼盤。"
+          confirmedRef: "inline 已確認 · 已預訂蜆煲&封門柳",
+          details: "中環遮打道 10 號太子大廈地庫人氣打邊爐（已完成 inline 訂位，留枱 10 分鐘、用餐限時 150 分鐘）。已預訂：招牌胡椒豬骨蜆煲、鮮切本地黃牛（封門柳）；現場可加點扇牯牛與時令海鮮拼盤。"
         }
       ]
     },
@@ -248,11 +249,11 @@ const MAP_LOCATIONS = [
     id: "big-jj",
     name: "珍姐海鮮火鍋飯店 (BIG JJ)",
     layer: "red",
-    layerLabel: "重點名店 · Day 3 晚餐",
+    layerLabel: "已確認訂位 · Day 3 晚餐",
     symbol: "鍋",
     lat: 22.2815,
     lng: 114.1592,
-    desc: "中環遮打道 10 號太子大廈地庫｜胡椒豬骨蜆煲、手切本地黃牛（12/12 23:50 inline 搶訂）",
+    desc: "中環遮打道 10 號太子大廈地庫｜12/26 晚市 inline 已確認訂位（已預訂胡椒豬骨蜆煲、封門柳）",
     query: "Big+JJ+Seafood+Hotpot+Prince's+Building+Central+Hong+Kong"
   },
   {
@@ -510,16 +511,17 @@ function updateCountdowns() {
 }
 
 /* Interactive Checklist Persistence */
-const CHECKLIST_STORAGE_KEY = "hk2026_christmas_checklist_v2";
+const CHECKLIST_STORAGE_KEY = "hk2026_christmas_checklist_v3";
 
 function initChecklist() {
   let saved = {};
   try {
-    const prev = JSON.parse(localStorage.getItem("hk2026_christmas_checklist_v1") || "{}");
+    const v1 = JSON.parse(localStorage.getItem("hk2026_christmas_checklist_v1") || "{}");
+    const v2 = JSON.parse(localStorage.getItem("hk2026_christmas_checklist_v2") || "{}");
     const curr = JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || "{}");
-    saved = { ...prev, "book-yardbird": true, ...curr };
+    saved = { ...v1, ...v2, "book-yardbird": true, "book-bigjj": true, ...curr };
   } catch (_) {
-    saved = { "book-yardbird": true };
+    saved = { "book-yardbird": true, "book-bigjj": true };
   }
 
   const checkboxes = document.querySelectorAll(".js-check-input");
@@ -922,20 +924,11 @@ function downloadBookingIcs() {
   const icsLines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//2026 HK Christmas Trip//Booking Reminders//ZH",
+    "PRODID:-//2026 HK Christmas Trip//Confirmed Dinners//ZH",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    "UID:bigjj-20261212@hk-christmas-trip",
-    "DTSTAMP:20261211T172800Z",
-    "DTSTART:20261212T155000Z",
-    "DTEND:20261212T161500Z",
-    "SUMMARY:搶訂 珍姐海鮮火鍋 BIG JJ (12/26 晚市)",
-    "LOCATION:https://inline.app/booking/-MidgUEyyA4j9jBBuzOn:inline-live-2/-MidgUMy3A7PvYxZ45sv?language=zh-hk",
-    "DESCRIPTION:inline 含當日共 14 天，12/13 00:00 開放 12/26 訂位 (訂金 HK$500/位)。必點：胡椒豬骨蜆煲、鮮切本地黃牛、時令海鮮拼盤。",
-    "END:VEVENT",
-    "BEGIN:VEVENT",
     "UID:yardbird-dinner-20261224@hk-christmas-trip",
-    "DTSTAMP:20261209T160800Z",
+    "DTSTAMP:20261212T161400Z",
     "DTSTART:20261224T124500Z",
     "DTEND:20261224T141500Z",
     "SUMMARY:晚餐：Yardbird 上環（Tock 已確認訂位）",
@@ -944,12 +937,21 @@ function downloadBookingIcs() {
     "END:VEVENT",
     "BEGIN:VEVENT",
     "UID:manho-dinner-20261225@hk-christmas-trip",
-    "DTSTAMP:20261209T160800Z",
+    "DTSTAMP:20261212T161400Z",
     "DTSTART:20261225T100000Z",
     "DTEND:20261225T123000Z",
     "SUMMARY:晚餐：萬豪金殿 Man Ho（已確認訂位 HKGDT-5MK4AFPMWE7E）",
     "LOCATION:JW Marriott Hotel Hong Kong 3/F, Pacific Place, 88 Queensway, Admiralty",
     "DESCRIPTION:預訂號：HKGDT-5MK4AFPMWE7E（4 位成人，飯店 3 樓米其林一星粵菜）。",
+    "END:VEVENT",
+    "BEGIN:VEVENT",
+    "UID:bigjj-dinner-20261226@hk-christmas-trip",
+    "DTSTAMP:20261212T161400Z",
+    "DTSTART:20261226T100000Z",
+    "DTEND:20261226T123000Z",
+    "SUMMARY:晚餐：珍姐海鮮火鍋 BIG JJ（inline 已確認訂位）",
+    "LOCATION:Basement, Prince's Building, 10 Chater Road, Central, Hong Kong",
+    "DESCRIPTION:inline 已確認訂位（留枱 10 分鐘，用餐限時 150 分鐘）。已預訂：胡椒豬骨蜆煲、鮮切封門柳。",
     "END:VEVENT",
     "END:VCALENDAR"
   ].join("\r\n");
@@ -958,12 +960,12 @@ function downloadBookingIcs() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "2026-hk-booking-reminders.ics";
+  link.download = "2026-hk-confirmed-dinners.ics";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
-  showToast("已下載訂位與搶位提醒行事曆 (.ics)");
+  showToast("已下載三大餐廳訂位行事曆 (.ics)");
 }
 
 /* Initialization */
