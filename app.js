@@ -160,13 +160,13 @@ const ITINERARY_DATA = {
           details: "搭乘雙層叮叮車橫跨港島至西端終點站，漫步卑路乍灣海旁欣賞無遮蔽維多利亞港夕陽海景。"
         },
         {
-          time: "18:00 或 20:30",
+          time: "20:00–22:30",
           title: "晚餐：珍姐海鮮火鍋飯店（BIG JJ Seafood）（已確認訂位）",
           category: "人氣火鍋",
           catClass: "food",
           mapId: "big-jj",
-          confirmedRef: "inline 已確認 · 已預訂蜆煲&封門柳",
-          details: "中環遮打道 10 號太子大廈地庫人氣打邊爐（已完成 inline 訂位，留枱 10 分鐘、用餐限時 150 分鐘）。已預訂：招牌胡椒豬骨蜆煲、鮮切本地黃牛（封門柳）；現場可加點扇牯牛與時令海鮮拼盤。"
+          confirmedRef: "inline 已確認 · 20:00（已預訂蜆煲&封門柳）",
+          details: "中環遮打道 10 號太子大廈地庫人氣打邊爐（已完成 inline 20:00 4 位訂位並收到確認信，已綁定信用卡訂金 HKD 2,000；留枱 10 分鐘、用餐限時 150 分鐘）。已預訂：招牌胡椒豬骨蜆煲、鮮切本地黃牛（封門柳）；現場可加點扇牯牛與時令海鮮拼盤。"
         }
       ]
     },
@@ -253,7 +253,7 @@ const MAP_LOCATIONS = [
     symbol: "鍋",
     lat: 22.2815,
     lng: 114.1592,
-    desc: "中環遮打道 10 號太子大廈地庫｜12/26 晚市 inline 已確認訂位（已預訂胡椒豬骨蜆煲、封門柳）",
+    desc: "中環遮打道 10 號太子大廈地庫｜12/26 20:00 4 位 inline 已確認訂位（已預訂胡椒豬骨蜆煲、封門柳）",
     query: "Big+JJ+Seafood+Hotpot+Prince's+Building+Central+Hong+Kong"
   },
   {
@@ -946,12 +946,12 @@ function downloadBookingIcs() {
     "END:VEVENT",
     "BEGIN:VEVENT",
     "UID:bigjj-dinner-20261226@hk-christmas-trip",
-    "DTSTAMP:20261212T161400Z",
-    "DTSTART:20261226T100000Z",
-    "DTEND:20261226T123000Z",
-    "SUMMARY:晚餐：珍姐海鮮火鍋 BIG JJ（inline 已確認訂位）",
+    "DTSTAMP:20261212T164000Z",
+    "DTSTART:20261226T120000Z",
+    "DTEND:20261226T143000Z",
+    "SUMMARY:晚餐：珍姐海鮮火鍋 BIG JJ（inline 已確認 20:00）",
     "LOCATION:Basement, Prince's Building, 10 Chater Road, Central, Hong Kong",
-    "DESCRIPTION:inline 已確認訂位（留枱 10 分鐘，用餐限時 150 分鐘）。已預訂：胡椒豬骨蜆煲、鮮切封門柳。",
+    "DESCRIPTION:20:00 已確認訂位（4 位，已綁定信用卡訂金 HKD 2,000；留枱 10 分鐘，用餐限時 150 分鐘）。已預訂：胡椒豬骨蜆煲、鮮切封門柳。",
     "END:VEVENT",
     "END:VCALENDAR"
   ].join("\r\n");
