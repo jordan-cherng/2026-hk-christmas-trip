@@ -90,10 +90,12 @@
     },
     {
       "id": "confirm-inbody",
-      "task": "InBody H30 庫存與自取確認",
+      "task": "友和 YOHO 線上訂購 InBody H30（選銅鑼灣門市自取）",
       "status": "pending",
-      "target_location": "豐澤萬邦行店 (中環皇后大道中33號地下)",
-      "spec_model": "InBody Dial H30NWi"
+      "target_location": "友和 YOHO 銅鑼灣旗艦店 (銅鑼灣百德新街2-20號恆隆中心9樓全層，港鐵銅鑼灣站E出口)",
+      "pickup_date": "2026-12-25 下午 (12:00–20:00 營業，通知後保留14天，須帶原刷卡實體信用卡)",
+      "spec_model": "InBody Dial H30NWi (HK$2,585)",
+      "booking_url": "https://www.yohohongkong.com/zh-hk/product/123004-Inbody-Dial-H30NWi-%E7%84%A1%E7%B7%9A%E6%99%BA%E8%83%BD%E9%9B%BB%E5%AD%90%E7%A3%85-%E9%AB%94%E8%84%82%E5%88%86%E6%9E%90%E5%84%80-%E7%99%BD%E8%89%B2-%E9%A6%99%E6%B8%AF%E8%A1%8C%E8%B2%A8"
     }
   ],
   "days": [
@@ -173,11 +175,11 @@
         },
         {
           "time": "14:30–16:30",
-          "title": "中上環順路採買動線（不走回頭路）",
+          "title": "港島順路採買動線（上環 ➔ 中環 ➔ 銅鑼灣）",
           "category": "購物",
           "category_type": "shopping",
-          "map_id": "on-kee",
-          "details": "節點 1：上環急庇利街【安記海味總店】➔ 步行 10–12 分鐘 ➔ 節點 2：皇后大道中【豐澤萬邦行店 取 InBody H30NWi】➔ 行人天橋天網 5–8 分鐘 ➔ 節點 3：ifc mall 1F Kiosk LA7【帝苑餅店蝴蝶酥】。"
+          "map_id": "yoho-cwb",
+          "details": "節點 1：上環急庇利街【安記海味總店】➔ 節點 2：中環 ifc mall 1F Kiosk LA7【帝苑餅店蝴蝶酥】➔ 港鐵中環站搭港島綫 3 站（7 分鐘）至銅鑼灣站 E 出口 ➔ 節點 3：恆隆中心 9F【友和 YOHO 自取 InBody H30NWi】（須攜帶原刷卡信用卡）。"
         },
         {
           "time": "16:30–17:30",
@@ -185,7 +187,7 @@
           "category": "休閒",
           "category_type": "hike",
           "map_id": "hk-park",
-          "details": "自香港站搭港鐵 1 站（或計程車約 HK$35）回金鐘將 InBody 與伴手禮重物放回房間，就近漫步飯店後方香港公園尤德觀鳥園、流水溫室，回房更衣整備。"
+          "details": "自銅鑼灣站搭港鐵 2 站（約 4 分鐘）回金鐘將 InBody 與伴手禮重物放回房間（當晚可先開箱驗機），就近漫步飯店後方香港公園尤德觀鳥園、流水溫室，回房更衣整備。"
         },
         {
           "time": "18:00–20:30",

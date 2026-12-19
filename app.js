@@ -102,11 +102,11 @@ const ITINERARY_DATA = {
         },
         {
           time: "14:30–16:30",
-          title: "中上環順路採買路線（不走回頭路）",
+          title: "港島順路採買動線（上環 ➔ 中環 ➔ 銅鑼灣）",
           category: "購物",
           catClass: "shopping",
-          mapId: "on-kee",
-          details: "節點 1：上環急庇利街【安記海味總店】➔ 步行 10–12 分鐘 ➔ 節點 2：皇后大道中【豐澤萬邦行店 取 InBody Dial H30NWi】➔ 中環行人天橋天網 5–8 分鐘 ➔ 節點 3：ifc mall 1F Kiosk LA7【帝苑餅店取蝴蝶酥】。"
+          mapId: "yoho-cwb",
+          details: "節點 1：上環急庇利街【安記海味總店】➔ 步行或天橋至中環 ➔ 節點 2：ifc mall 1F Kiosk LA7【帝苑餅店取蝴蝶酥】➔ 港鐵中環站搭港島綫 3 站（約 7 分鐘）至銅鑼灣站 E 出口 ➔ 節點 3：恆隆中心 9F【友和 YOHO 自取 InBody Dial H30NWi】（務必攜帶下單實體信用卡核對）。"
         },
         {
           time: "16:30–17:30",
@@ -114,7 +114,7 @@ const ITINERARY_DATA = {
           category: "休閒",
           catClass: "hike",
           mapId: "hk-park",
-          details: "自香港站搭港鐵 1 站（或計程車約 HK$35）回金鐘將戰利品重物放回房間，就近漫步飯店後方尤德觀鳥園、流水溫室，回房更衣整備。"
+          details: "自銅鑼灣站搭港鐵 2 站（約 4 分鐘）直回金鐘站，經太古廣場通道將 InBody 與伴手禮重物放回房間（當晚可先開箱驗機），就近漫步飯店後方尤德觀鳥園、流水溫室，回房更衣整備。"
         },
         {
           time: "18:00–20:30",
@@ -417,26 +417,26 @@ const MAP_LOCATIONS = [
     query: "On+Kee+Dry+Seafood+8+Cleverly+Street+Sheung+Wan+Hong+Kong"
   },
   {
-    id: "fortress",
-    name: "節點 2：豐澤萬邦行店 (InBody H30)",
-    layer: "yellow",
-    layerLabel: "採買節點 2 · 步行 10–12 分鐘",
-    symbol: "2",
-    lat: 22.2818,
-    lng: 114.1567,
-    desc: "中環皇后大道中 33 號萬邦行地下｜自取 InBody Dial H30NWi",
-    query: "Fortress+Melbourne+Plaza+33+Queen's+Road+Central+Hong+Kong"
-  },
-  {
     id: "ifc-palmier",
-    name: "節點 3：帝苑餅店專櫃 (ifc mall)",
+    name: "節點 2：帝苑餅店專櫃 (ifc mall)",
     layer: "yellow",
-    layerLabel: "採買節點 3 · 天橋步行 5–8 分鐘",
-    symbol: "3",
+    layerLabel: "採買節點 2 · 中環 ifc 1F",
+    symbol: "2",
     lat: 22.2852,
     lng: 114.1585,
-    desc: "中環 ifc mall 1 樓 Kiosk LA7｜走中環行人天橋天網避雨直達，領完直接香港站搭車返金鐘",
+    desc: "中環 ifc mall 1 樓 Kiosk LA7｜領取預購蝴蝶酥後，由中環站搭港島綫 3 站至銅鑼灣",
     query: "Fine+Foods+Shop+ifc+mall+Central+Hong+Kong"
+  },
+  {
+    id: "yoho-cwb",
+    name: "節點 3：友和 YOHO 銅鑼灣店 (InBody H30)",
+    layer: "yellow",
+    layerLabel: "採買節點 3 · 銅鑼灣站 E 出口",
+    symbol: "3",
+    lat: 22.2798,
+    lng: 114.1852,
+    desc: "銅鑼灣百德新街 2-20 號恆隆中心 9 樓全層｜12:00–20:00 自取 InBody Dial H30NWi（必帶下單實體信用卡），取完搭 2 站回金鐘",
+    query: "YOHO+Causeway+Bay+Hang+Lung+Centre+2-20+Paterson+Street+Hong+Kong"
   }
 ];
 
@@ -740,8 +740,8 @@ window.initMap = function () {
     shoppingPolyline = new google.maps.Polyline({
       path: [
         { lat: 22.2856, lng: 114.1522 }, // 安記海味
-        { lat: 22.2818, lng: 114.1567 }, // 豐澤萬邦行
-        { lat: 22.2852, lng: 114.1585 }  // ifc 帝苑餅店
+        { lat: 22.2852, lng: 114.1585 }, // ifc 帝苑餅店
+        { lat: 22.2798, lng: 114.1852 }  // 友和 YOHO 銅鑼灣店
       ],
       strokeOpacity: 0,
       icons: [
