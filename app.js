@@ -78,39 +78,47 @@ const ITINERARY_DATA = {
       items: [
         {
           time: "08:30–10:30",
-          title: "早餐：陸羽茶室（中環）",
-          category: "美食/老街",
+          title: "早茶：蓮香樓（上環東寧大廈新址）",
+          category: "百年茶樓",
           catClass: "culture",
-          mapId: "luk-yu",
-          details: "士丹利街九十年歷史名茶樓，必嚐古法滑雞球大包、豬肝燒賣與杏仁茶，沉浸於老香港嶺南木作與懷舊氛圍。"
+          mapId: "lin-heung-lau",
+          details: "2026 年 5 月遷至上環德輔道中 249–253 號東寧大廈地下及 1–2 樓（港鐵上環站 B 出口旁，營業 06:00–22:30；切勿前往威靈頓街舊址）。體驗傳統手推點心車、茶盅與大水煲，必嚐豬潤燒賣、蝦餃、馬拉糕與沙翁。"
         },
         {
-          time: "10:30–13:00",
-          title: "中環半山扶手電梯 ➔ 大館 (Tai Kwun) ➔ 文武廟",
+          time: "10:30–11:30",
+          title: "採買 1：上環【安記海味總店】",
+          category: "伴手禮採買",
+          catClass: "shopping",
+          mapId: "on-kee",
+          details: "自蓮香樓過馬路步行 1 分鐘即達急庇利街 8 號總店（上環站 A2 出口，營業 09:00–18:00）。若買罐頭鮑魚／禮盒較重，可直接由上環站搭港島綫 2 站（4 分鐘）先回金鐘 JW 萬豪卸貨再輕裝出門；若買輕便乾貨（元貝、花菇、即食鮑魚零食）則直接往荷李活道順走。"
+        },
+        {
+          time: "11:30–13:30",
+          title: "摩羅上街 ➔ 文武廟 ➔ 荷李活道 ➔ 大館 (Tai Kwun)",
           category: "歷史文化",
           catClass: "culture",
           mapId: "tai-kwun",
-          details: "搭半山自動扶手電梯探索前中央裁判司署與域多利監獄古蹟群【大館】，續沿荷李活道、摩羅上街古董街漫步至【文武廟】（可順遊 PMQ 元創方）。"
+          details: "改為「由西往東（上環 ➔ 中環）」順向漫步不走回頭路：逛摩羅上街古董街與香火鼎盛的【文武廟】，沿荷李活道（可順遊 PMQ 元創方）走至前中區警署與域多利監獄活化古蹟群【大館】，再搭中環半山扶手電梯下行至士丹利街。"
         },
         {
-          time: "13:00–14:30",
-          title: "午餐：一樂燒鵝 或 鏞記酒家",
+          time: "13:30–14:45",
+          title: "午餐：一樂燒鵝／鏞記（或蘇豪咖啡＋蛋撻輕食）",
           category: "美食",
           catClass: "food",
           mapId: "yat-lok",
-          details: "下午無休全天營業；一樂燒鵝主打米其林一星脆皮燒鵝瀨粉，鏞記酒家以炭燒燒鵝與蜜汁叉燒著稱、座位寬敞。"
+          details: "自大館步行 4 分鐘即達，下午無休全天營業；順延至 13:30 後錯峰用餐避開排隊人龍。若早茶仍飽，可共點半隻脆皮燒鵝嚐鮮，或改在大館／士丹頓街 Bakehouse 買蛋撻配咖啡，留胃口給 18:00 萬豪金殿晚宴。"
         },
         {
-          time: "14:30–16:30",
-          title: "港島順路採買動線（上環 ➔ 中環 ➔ 銅鑼灣）",
-          category: "購物",
+          time: "14:45–16:45",
+          title: "採買 2 & 3：中環 ifc【帝苑蝴蝶酥】➔ 銅鑼灣【友和 YOHO 取 InBody H30】",
+          category: "購物取貨",
           catClass: "shopping",
           mapId: "yoho-cwb",
-          details: "節點 1：上環急庇利街【安記海味總店】➔ 步行或天橋至中環 ➔ 節點 2：ifc mall 1F Kiosk LA7【帝苑餅店取蝴蝶酥】➔ 港鐵中環站搭港島綫 3 站（約 7 分鐘）至銅鑼灣站 E 出口 ➔ 節點 3：恆隆中心 9F【友和 YOHO 自取 InBody Dial H30NWi】（務必攜帶下單實體信用卡核對）。"
+          details: "走中環室內行人天橋直達 ifc mall 1F Kiosk LA7【帝苑餅店取預購蝴蝶酥】➔ 港鐵中環站搭港島綫 3 站（約 7 分鐘）至銅鑼灣站 E 出口 ➔ 恆隆中心 9F【友和 YOHO 自取 InBody Dial H30NWi】（營業 12:00–20:00，務必攜帶原刷卡實體信用卡核對）。"
         },
         {
-          time: "16:30–17:30",
-          title: "回 JW 萬豪酒店放戰利品 ➔ 香港公園漫步",
+          time: "16:45–17:45",
+          title: "回 JW 萬豪酒店卸貨休息 ➔ 香港公園漫步",
           category: "休閒",
           catClass: "hike",
           mapId: "hk-park",
@@ -281,25 +289,25 @@ const MAP_LOCATIONS = [
 
   // 藍色：文化老街與市集景觀 (blue)
   {
-    id: "luk-yu",
-    name: "陸羽茶室",
+    id: "lin-heung-lau",
+    name: "蓮香樓（上環東寧大廈新址）",
     layer: "blue",
-    layerLabel: "老街文化 · Day 2 早餐",
+    layerLabel: "百年茶樓 · Day 2 早茶",
     symbol: "茶",
-    lat: 22.2823,
-    lng: 114.1559,
-    desc: "中環士丹利街 24 號｜古法滑雞球大包、豬肝燒賣，經典老香港茶室風華",
-    query: "Luk+Yu+Tea+House+24+Stanley+Street+Central+Hong+Kong"
+    lat: 22.2867,
+    lng: 114.1518,
+    desc: "上環德輔道中 249-253 號東寧大廈（上環站 B 出口）｜2026 搬遷新址，手推點心車早茶；斜對面步行 1 分鐘即達安記海味",
+    query: "Lin+Heung+Lau+Tung+Ning+Building+249-253+Des+Voeux+Road+Central+Sheung+Wan+Hong+Kong"
   },
   {
     id: "tai-kwun",
     name: "大館 Tai Kwun & 半山扶手電梯",
     layer: "blue",
-    layerLabel: "文化古蹟 · Day 2 上午",
+    layerLabel: "文化古蹟 · Day 2 午間順走",
     symbol: "館",
     lat: 22.2814,
     lng: 114.1541,
-    desc: "中環荷李活道 10 號｜前中區警署、中央裁判司署與域多利監獄活化古蹟群",
+    desc: "中環荷李活道 10 號｜自上環文武廟順走過來，探索活化古蹟群後搭扶手電梯下行至士丹利街",
     query: "Tai+Kwun+10+Hollywood+Road+Central+Hong+Kong"
   },
   {
@@ -409,11 +417,11 @@ const MAP_LOCATIONS = [
     id: "on-kee",
     name: "節點 1：安記海味總店",
     layer: "yellow",
-    layerLabel: "採買節點 1 · 12/25 14:30",
+    layerLabel: "採買節點 1 · 12/25 早茶後順買",
     symbol: "1",
     lat: 22.2856,
     lng: 114.1522,
-    desc: "上環急庇利街 8 號（上環站 A2 出口）｜營業 09:00–18:00，週日公休須於週五／六完成",
+    desc: "上環急庇利街 8 號（上環站 A2 出口）｜蓮香樓東寧大廈斜對面步行 1 分鐘，營業 09:00–18:00",
     query: "On+Kee+Dry+Seafood+8+Cleverly+Street+Sheung+Wan+Hong+Kong"
   },
   {
