@@ -198,55 +198,48 @@ const ITINERARY_DATA = {
       day: 4,
       date: "12/27 (日)",
       fullDate: "2026-12-27",
-      subtitle: "早茶與賦歸",
-      theme: "上環六安居早市推車點心 · 叮叮車穿春秧街市集與預辦登機賦歸",
+      subtitle: "叮叮與賦歸",
+      theme: "睡到自然醒 · 香港站先託運行李 ➔ 叮叮車穿北角春秧街＆在地午餐賦歸",
       weather: "15°C – 20°C 悠閒返程",
       items: [
         {
-          time: "07:45–09:15",
-          title: "早市點心首選：上環【六安居】（原蓮香居老班底）",
-          category: "老字號早茶",
-          catClass: "food",
-          mapId: "luk-on-kui",
-          details: "當地人推薦道地早茶！位於上環德輔道西 40–50 號 2–3 樓（06:00 開門、免收 10% 服務費）。傳統點心推車由阿姨逐桌停靠掀籠免搶食，必嚐鮮蝦餃、雞扎、炸芋角、叉燒包與馬拉糕。"
+          time: "09:30–10:30",
+          title: "睡到自然醒 ➔ JW 萬豪退房 & 香港站預辦登機託運行李",
+          category: "住宿/託運",
+          catClass: "hotel",
+          mapId: "hk-station",
+          details: "昨晚火鍋太飽，早上放棄早茶睡飽再出發（六安居留待下次旅行）！退房後搭計程車（約 5 分鐘，約 HK$35）或港鐵 1 站至中環「香港站」辦理香港航空免費市區預辦登機與行李託運（06:00–19:00；進預辦閘口刷哪張八達通／感應信用卡，下午進機場快綫月台務必刷同一張卡，即不會重複扣款）。"
         },
         {
-          time: "09:15–11:00",
-          title: "雙層叮叮車橫跨港島 ➔ 北角【春秧街】市井漫步",
+          time: "10:30–11:45",
+          title: "雙層叮叮車慢遊港島 ➔ 穿過北角【春秧街】露天市場",
           category: "市井老街",
           catClass: "culture",
           mapId: "chun-yeung",
-          details: "自六安居門口直接搭往「北角總站」的雙層叮叮車，體驗電車緩緩穿過春秧街露天傳統菜市場的經典奇景，順買利強記雞蛋仔。"
+          details: "託運後兩手空空，由香港站步行至德輔道中（畢打街電車站）搭東行電車。★必看秘訣：務必挑車頭寫著「北角 North Point」總站的叮叮車（勿搭往筲箕灣），只有以北角為總站的電車才會轉進春秧街，坐上層第一排體驗電車貼著菜販穿過露天市場的奇景（車程約 35–40 分鐘）。"
         },
         {
-          time: "11:30–12:15",
-          title: "JW 萬豪酒店 Check-out & 香港站預辦登機",
-          category: "住宿/託運",
-          catClass: "hotel",
-          mapId: "man-ho",
-          details: "12:00 前辦理退房，拉行李至中環「香港站」辦理香港航空免費市區預辦登機與大件行李託運（香港站服務時段 06:00–19:00，起飛前最少 90 分鐘截止），兩手空空輕鬆逛中環。"
-        },
-        {
-          time: "12:30–14:00",
-          title: "午餐：中環輕食咖啡／或 都爹利會館粵菜（彈性視胃口）",
-          category: "彈性午餐",
+          time: "11:45–13:15",
+          title: "午餐：北角春秧街周邊地道美食（清爽不膩 3 選 1）",
+          category: "在地午餐",
           catClass: "food",
-          mapId: "duddells",
-          details: "若早上在六安居已吃飽點心，可於 ifc／中環輕鬆喝咖啡或吃碗燒味雲吞麵；若早上睡晚未去六安居，則可享用都爹利會館或家全七福精緻粵點，為旅程畫下句點。"
+          mapId: "north-point-food",
+          details: "週日營業的北角街坊名店：1.【麥記美食】（堡壘街 21–23 號，步行 3 分鐘，11:00 開）：米其林推介現煎生煎包、鍋貼與雲吞擔擔麵，份量彈性不撐肚；2.【正九清湯腩】（書局街 12 號春秧街口）：清爽解膩清湯牛腩河；3.【北角鳳城酒家】（渣華道 62–68 號）：順德蝦多士、焗西米布甸。飯後順買英皇道 492 號【利強記雞蛋仔】。"
         },
         {
-          time: "14:00–14:30",
-          title: "機場快綫（香港站 ➔ 赤鱲角機場）",
+          time: "13:20–14:30",
+          title: "北角站搭港鐵回香港站 ➔ 機場快綫赴赤鱲角機場",
           category: "交通",
           catClass: "transit",
-          details: "自香港站搭乘機場快綫，車程約 24 分鐘直達香港國際機場（註：若未於香港站預辦登機，香港航空機場報到櫃檯位於新二號客運大樓 T2）。"
+          mapId: "hk-station",
+          details: "回程改由「港鐵北角站」搭港島綫 6 站直達中環站（車程僅 12 分鐘），走連通道回香港站刷同一張卡進機場快綫月台，車程約 24 分鐘直達香港國際機場。"
         },
         {
           time: "16:30–18:20",
           title: "航班 HKG ➔ TPE (HX 260)",
           category: "交通",
           catClass: "transit",
-          details: "搭乘香港航空 HX 260 返抵桃園國際機場。"
+          details: "搭乘香港航空 HX 260 輕鬆返抵桃園國際機場。"
         }
       ]
     }
@@ -311,15 +304,15 @@ const MAP_LOCATIONS = [
     query: "Yat+Lok+Restaurant+Stanley+Street+Central+Hong+Kong"
   },
   {
-    id: "duddells",
-    name: "都爹利會館 ／ 中環彈性午餐",
+    id: "north-point-food",
+    name: "北角午餐：麥記美食 ／ 正九清湯腩 ／ 鳳城酒家",
     layer: "red",
-    layerLabel: "重點名店 · Day 4 彈性午餐",
-    symbol: "點",
-    lat: 22.2800,
-    lng: 114.1574,
-    desc: "中環都爹利街 1 號｜香港站預辦登機後步行即達，視早茶飽足度彈性選擇輕食或精緻粵菜",
-    query: "Duddell's+1+Duddell+Street+Central+Hong+Kong"
+    layerLabel: "北角街坊名店 · Day 4 午餐",
+    symbol: "北",
+    lat: 22.2908,
+    lng: 114.1995,
+    desc: "北角堡壘街 21-23 號（春秧街步行 3 分鐘）｜米其林推介生煎包＆擔擔麵、清湯牛腩與利強記雞蛋仔（週日皆營業）",
+    query: "Mak+Kee+21-23+Fort+Street+North+Point+Hong+Kong"
   },
 
   // 藍色：文化老街與市集景觀 (blue)
@@ -335,15 +328,15 @@ const MAP_LOCATIONS = [
     query: "Lin+Heung+Lau+Tung+Ning+Building+249-253+Des+Voeux+Road+Central+Sheung+Wan+Hong+Kong"
   },
   {
-    id: "luk-on-kui",
-    name: "六安居（原蓮香居）",
+    id: "hk-station",
+    name: "香港站（市區預辦登機 & 機場快綫）",
     layer: "blue",
-    layerLabel: "在地推薦早茶 · Day 4 早市",
-    symbol: "六",
-    lat: 22.2877,
-    lng: 114.1465,
-    desc: "上環德輔道西 40-50 號 2-3 樓｜06:00 開門免加一，傳統點心推車逐桌停靠，吃完門口搭叮叮車直達春秧街",
-    query: "Luk+On+Kui+40-50+Des+Voeux+Road+West+Sheung+Wan+Hong+Kong"
+    layerLabel: "預辦登機託運 · Day 4 上午",
+    symbol: "機",
+    lat: 22.2849,
+    lng: 114.1581,
+    desc: "中環港景街香港站｜香港航空 06:00–19:00 免費市區預辦登機託運行李，託運後步行至德輔道中搭「北角」總站叮叮車",
+    query: "Hong+Kong+Station+In-town+Check-in+Central+Hong+Kong"
   },
   {
     id: "boundary-books",
@@ -404,11 +397,11 @@ const MAP_LOCATIONS = [
     id: "chun-yeung",
     name: "北角春秧街露天市場",
     layer: "blue",
-    layerLabel: "市井老街 · Day 4 上午",
+    layerLabel: "市井老街 · Day 4 叮叮總站",
     symbol: "叮",
     lat: 22.2916,
     lng: 114.2001,
-    desc: "北角春秧街｜自上環六安居搭雙層叮叮車穿過傳統露天菜市場奇景，順嚐北角雞蛋仔",
+    desc: "北角春秧街｜自中環搭車頭寫「北角」的雙層叮叮車穿過傳統露天菜市場，就近於北角享用午餐與雞蛋仔",
     query: "Chun+Yeung+Street+North+Point+Hong+Kong"
   },
 
