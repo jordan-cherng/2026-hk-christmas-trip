@@ -260,12 +260,12 @@
           <span class="day-tab-date">12/25 (五) 老街金殿</span>
         </button>
         <button type="button" class="day-tab" data-day="3" id="tab-day-3">
-          <span class="day-tab-num">DAY 3 · 山海日</span>
-          <span class="day-tab-date">12/26 (六) 龍脊珍姐</span>
+          <span class="day-tab-num">DAY 3 · 書香維港</span>
+          <span class="day-tab-date">12/26 (六) 天星珍姐</span>
         </button>
         <button type="button" class="day-tab" data-day="4" id="tab-day-4">
           <span class="day-tab-num">DAY 4 · 賦歸日</span>
-          <span class="day-tab-date">12/27 (日) 春秧粵點</span>
+          <span class="day-tab-date">12/27 (日) 早茶春秧</span>
         </button>
       </div>
 
@@ -277,7 +277,7 @@
       <div class="section-header">
         <div>
           <span class="section-kicker">INTERACTIVE MAP LAYERS</span>
-          <h2 class="section-title" id="heading-map">港島四色互動地圖分組</h2>
+          <h2 class="section-title" id="heading-map">港島與九龍四色互動地圖分組</h2>
         </div>
         <p class="section-desc">依餐廳名店、文化老街、山海健行與採買取貨四類圖層即時篩選</p>
       </div>
@@ -286,7 +286,7 @@
         <div class="map-toolbar">
           <div class="layer-filters" role="group" aria-label="地圖圖層篩選">
             <button type="button" class="layer-btn active" data-layer="all" id="layer-btn-all">
-              全部圖層 (19)
+              全部圖層 (22)
             </button>
             <button type="button" class="layer-btn" data-layer="red" id="layer-btn-red">
               <span class="layer-dot red"></span>紅色：已定與重點名店
@@ -385,27 +385,67 @@
           </div>
         </article>
 
-        <!-- Module 2: 12/26 Hiking Plans & Exit Strategy -->
+        <!-- Module 2: 12/26 Bowen Road & Star Ferry Night Crossing -->
         <article class="route-card">
           <div class="route-card-header">
             <div>
-              <span class="section-kicker">DEC 26 · TRAIL &amp; TRANSIT</span>
-              <h3>12/26 健行雙方案與接駁撤退計畫</h3>
+              <span class="section-kicker">DEC 26 · WALK &amp; STAR FERRY NIGHT ROUTE</span>
+              <h3>12/26 寶雲道晨走 ＆ 天星小輪夜景接珍姐火鍋</h3>
             </div>
             <button type="button" class="btn btn-outline btn-sm" id="btn-preview-hike">地圖預覽步道</button>
           </div>
 
           <div class="hike-plan-tabs" role="tablist">
-            <button type="button" class="hike-tab-btn active" data-plan="a" id="btn-hike-plan-a">
-              方案 A（首選）：龍脊遠足徑
+            <button type="button" class="hike-tab-btn active" data-plan="b" id="btn-hike-plan-b">
+              實走動線：寶雲道 ➔ 旺角書香 ➔ 天星小輪接珍姐
             </button>
-            <button type="button" class="hike-tab-btn" data-plan="b" id="btn-hike-plan-b">
-              方案 B（備案）：寶雲道健身徑
+            <button type="button" class="hike-tab-btn" data-plan="a" id="btn-hike-plan-a">
+              郊野備存：龍脊遠足徑
             </button>
           </div>
 
-          <!-- Plan A Content -->
-          <div class="hike-plan-content active" id="hike-plan-a">
+          <!-- Plan B Content (Active) -->
+          <div class="hike-plan-content active" id="hike-plan-b">
+            <div class="hike-stats">
+              <div class="hike-stat-box">
+                <span class="hike-stat-val">3 分鐘</span>
+                <span class="hike-stat-lbl">金鐘港鐵 1 站至尖沙咀</span>
+              </div>
+              <div class="hike-stat-box">
+                <span class="hike-stat-val">9 分鐘</span>
+                <span class="hike-stat-lbl">天星小輪夜渡至中環</span>
+              </div>
+              <div class="hike-stat-box">
+                <span class="hike-stat-val">10 分鐘</span>
+                <span class="hike-stat-lbl">中環 7 號碼頭空橋直通珍姐</span>
+              </div>
+            </div>
+
+            <div class="step-flow">
+              <div class="step-node">
+                <div class="step-node-title">
+                  <span>上午＆下午｜寶雲道晨走 ➔ 旺角倫敦大酒樓＆界限書店</span>
+                  <span class="step-num green">日間</span>
+                </div>
+                <p>上午走飯店後方<strong>寶雲道健身徑</strong>（約 3km 平坦無階梯）➔ 中午金鐘站搭荃灣綫 4 站（9 分鐘）至旺角站 E2 出口<strong>倫敦大酒樓</strong>飲茶 ➔ 步行 3 分鐘至亞皆老街 16 號 20 樓<strong>界限書店</strong>（13:00 開門）➔ 搭港鐵回金鐘午休。</p>
+              </div>
+
+              <div class="step-node">
+                <div class="step-node-title">
+                  <span>傍晚夜景｜18:15 金鐘搭港鐵過海 ➔ 19:25 前天星小輪返中環接火鍋</span>
+                  <span class="step-num" style="background:#1F5B9C;">夜景</span>
+                </div>
+                <p>
+                  • <strong>去程過海：</strong>金鐘站搭荃灣綫 1 站（3 分鐘）至<strong>尖沙咀站 L6／E 出口</strong>，於鐘樓海濱正面飽覽港島聖誕摩天燈海。<br />
+                  • <strong>夜渡維港：</strong>最晚 <strong>19:25–19:30</strong> 自尖沙咀天星碼頭搭<strong>上層甲板（HK$6.5）</strong>正面駛向<strong>中環 7 號碼頭</strong>（勿等 20:00 幻彩詠香江，珍姐僅留枱 10 分鐘）。<br />
+                  • <strong>空橋直達：</strong>中環 7 號碼頭下船免走地面，直上二樓天橋穿過 <strong>ifc mall ➔ 交易廣場 ➔ 太子大廈地庫</strong>準時享用 <strong>20:00 珍姐海鮮火鍋</strong>。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plan A Content (Backup reference) -->
+          <div class="hike-plan-content" id="hike-plan-a">
             <div class="hike-stats">
               <div class="hike-stat-box">
                 <span class="hike-stat-val">8.5 km</span>
@@ -440,34 +480,6 @@
                   • <strong>快速叫車：</strong>透過 <strong>Uber</strong> 或 <strong>HKTaxi App</strong> 叫車接駁回筲箕灣站。<br />
                   • <strong>大眾運輸：</strong>搭乘 9 號巴士或紅色小巴返回筲箕灣站，亦可順遊石澳海灘於海濱小館午餐。
                 </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Plan B Content -->
-          <div class="hike-plan-content" id="hike-plan-b">
-            <div class="hike-stats">
-              <div class="hike-stat-box">
-                <span class="hike-stat-val">~3.0 km</span>
-                <span class="hike-stat-lbl">平坦無階梯</span>
-              </div>
-              <div class="hike-stat-box">
-                <span class="hike-stat-val">~1.0 hr</span>
-                <span class="hike-stat-lbl">輕鬆散步</span>
-              </div>
-              <div class="hike-stat-box">
-                <span class="hike-stat-val">0 轉乘</span>
-                <span class="hike-stat-lbl">飯店後方即達</span>
-              </div>
-            </div>
-
-            <div class="step-flow">
-              <div class="step-node">
-                <div class="step-node-title">
-                  <span>市區天際線輕鬆路線（遇雨或想睡晚備案）</span>
-                  <span class="step-num green">動線</span>
-                </div>
-                <p>自金鐘 JW 萬豪酒店後方經香港公園／堅尼地道上行至<strong>寶雲道健身徑</strong>，全程林蔭平坦無階梯，沿途俯瞰灣仔與中環摩天大樓天際線，可隨時由灣仔峽道下山銜接灣仔茶餐廳午餐。</p>
               </div>
             </div>
           </div>

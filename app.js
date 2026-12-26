@@ -139,33 +139,49 @@ const ITINERARY_DATA = {
       day: 3,
       date: "12/26 (六)",
       fullDate: "2026-12-26",
-      subtitle: "山海與火鍋",
-      theme: "港島山海稜線健行 · 堅尼地城維港夕陽與珍姐海鮮火鍋",
-      weather: "14°C – 19°C 郊野海風清朗",
+      subtitle: "書香與維港",
+      theme: "寶雲道半山晨走 · 旺角倫敦大酒樓、界限書店與天星小輪夜景火鍋",
+      weather: "14°C – 19°C 半山林蔭與維港海風",
       items: [
         {
-          time: "08:30–13:00",
-          title: "健行活動：港島經典山海徑",
+          time: "08:30–10:30",
+          title: "晨間健行：半山【寶雲道健身徑】",
           category: "自然運動",
           catClass: "hike",
-          mapId: "dragons-back",
-          details: "• 方案 A（首選）：【龍脊遠足徑】金鐘搭港鐵至筲箕灣站 A3 出口轉 9 號巴士至「土地灣」，全長 8.5km，約走 2.5–3 小時。\n• 方案 B（市區備案）：飯店後方【寶雲道健身徑】全長約 3km，平坦無階梯，俯瞰灣仔中環摩天天際線，約 1 小時。"
+          mapId: "bowen-road",
+          details: "自金鐘 JW 萬豪酒店後方出發，全程約 3km 林蔭平坦無階梯，輕鬆俯瞰灣仔與中環摩天天際線。"
+        },
+        {
+          time: "11:30–13:00",
+          title: "午茶：旺角【倫敦大酒樓】",
+          category: "老字號飲茶",
+          catClass: "food",
+          mapId: "london-rest",
+          details: "金鐘站搭荃灣綫 4 站（9 分鐘免轉車）直達旺角站 E2 出口，步行 2 分鐘至彌敦道 612 號好望角大廈（3F 自行找位併桌、4F 取號）。體驗近 50 年傳統點心推車與龍鳳大禮堂，必嚐限量原個椰皇燕窩燉鮮奶、錦鹵雲吞與蝦米煎腸粉。"
         },
         {
           time: "13:00–14:30",
-          title: "午餐：石澳海濱小館 或 筲箕灣街坊燒味粉麵",
-          category: "美食",
-          catClass: "food",
-          mapId: "shek-o",
-          details: "龍脊終點可搭車至大浪灣／石澳海灘放鬆用餐，或搭 9 號巴士／紅色小巴／Uber 返回筲箕灣品嚐道地街坊魚蛋粉麵與燒味。"
+          title: "獨立書店：旺角【界限書店 Boundary Bookstore】",
+          category: "文化書香",
+          catClass: "culture",
+          mapId: "boundary-books",
+          details: "自倫敦大酒樓沿彌敦道往北步行 3–4 分鐘（約 250m）至亞皆老街 16 號旺角商業大廈 20 樓 A 室（匯豐銀行旁，週六 13:00–22:00 營業）。入選 Dua Lipa Service95 推薦全球獨立書店，飽覽香港在地選書與城市風景。"
         },
         {
-          time: "15:30–17:30",
-          title: "堅尼地城【卑路乍灣海濱長廊】",
-          category: "日落景觀",
+          time: "14:45–18:00",
+          title: "返回金鐘 JW 萬豪酒店午休充電",
+          category: "休閒整備",
+          catClass: "hotel",
+          mapId: "man-ho",
+          details: "由旺角站搭荃灣綫 4 站（9 分鐘）直回金鐘站，回房放下書籍戰利品並悠閒午休充電。"
+        },
+        {
+          time: "18:15–19:50",
+          title: "尖沙咀海濱夜景 ➔【天星小輪】夜渡維港至中環",
+          category: "維港夜景",
           catClass: "culture",
-          mapId: "kennedy-town",
-          details: "搭乘雙層叮叮車橫跨港島至西端終點站，漫步卑路乍灣海旁欣賞無遮蔽維多利亞港夕陽海景。"
+          mapId: "star-ferry",
+          details: "18:15 金鐘站搭荃灣綫 1 站（3 分鐘）至尖沙咀站 L6／E 出口，漫步鐘樓與海濱長廊正面飽覽港島聖誕燈海 ➔ 最晚 19:25–19:30 自尖沙咀天星碼頭刷卡／八達通搭「上層甲板 Upper Deck（HK$6.5）」正面駛向中環 7 號碼頭（航程 9 分鐘；勿等 20:00 幻彩詠香江）➔ 下船免走地面，直上二樓行人空橋穿過 ifc 與交易廣場約 10–12 分鐘直通太子大廈。"
         },
         {
           time: "20:00–22:30",
@@ -174,7 +190,7 @@ const ITINERARY_DATA = {
           catClass: "food",
           mapId: "big-jj",
           confirmedRef: "inline 已確認 · 20:00（已預訂蜆煲&封門柳）",
-          details: "中環遮打道 10 號太子大廈地庫人氣打邊爐（已完成 inline 20:00 4 位訂位並收到確認信，已綁定信用卡訂金 HKD 2,000；留枱 10 分鐘、用餐限時 150 分鐘）。已預訂：招牌胡椒豬骨蜆煲、鮮切本地黃牛（封門柳）；現場可加點扇牯牛與時令海鮮拼盤。"
+          details: "中環遮打道 10 號太子大廈地庫人氣打邊爐（已完成 inline 20:00 4 位訂位並收到確認信，已綁定信用卡訂金 HKD 2,000；留枱 10 分鐘、用餐限時 150 分鐘）。已預訂：招牌胡椒豬骨蜆煲、鮮切本地黃牛（封門柳）；餐後由室內通道進中環站搭 1 站回金鐘。"
         }
       ]
     },
@@ -182,40 +198,48 @@ const ITINERARY_DATA = {
       day: 4,
       date: "12/27 (日)",
       fullDate: "2026-12-27",
-      subtitle: "市井與賦歸",
-      theme: "北角叮叮車穿露天市集 · 香港站預辦登機與壓軸粵菜點心",
+      subtitle: "早茶與賦歸",
+      theme: "上環六安居早市推車點心 · 叮叮車穿春秧街市集與預辦登機賦歸",
       weather: "15°C – 20°C 悠閒返程",
       items: [
         {
-          time: "09:00–11:00",
-          title: "北角【春秧街】市井漫步",
+          time: "07:45–09:15",
+          title: "早市點心首選：上環【六安居】（原蓮香居老班底）",
+          category: "老字號早茶",
+          catClass: "food",
+          mapId: "luk-on-kui",
+          details: "當地人推薦道地早茶！位於上環德輔道西 40–50 號 2–3 樓（06:00 開門、免收 10% 服務費）。傳統點心推車由阿姨逐桌停靠掀籠免搶食，必嚐鮮蝦餃、雞扎、炸芋角、叉燒包與馬拉糕。"
+        },
+        {
+          time: "09:15–11:00",
+          title: "雙層叮叮車橫跨港島 ➔ 北角【春秧街】市井漫步",
           category: "市井老街",
           catClass: "culture",
           mapId: "chun-yeung",
-          details: "體驗雙層叮叮車緩緩穿過春秧街露天傳統市場的奇景，品嚐北角道地茶餐廳早點與街頭雞蛋仔。"
+          details: "自六安居門口直接搭往「北角總站」的雙層叮叮車，體驗電車緩緩穿過春秧街露天傳統菜市場的經典奇景，順買利強記雞蛋仔。"
         },
         {
-          time: "11:30–12:00",
+          time: "11:30–12:15",
           title: "JW 萬豪酒店 Check-out & 香港站預辦登機",
-          category: "住宿",
+          category: "住宿/託運",
           catClass: "hotel",
           mapId: "man-ho",
-          details: "12:00 前辦理退房，行李可直接拉至中環「香港站」辦理市區預辦登機與行李托運，輕鬆前往午餐。"
+          details: "12:00 前辦理退房，拉行李至中環「香港站」辦理香港航空免費市區預辦登機與大件行李託運（香港站服務時段 06:00–19:00，起飛前最少 90 分鐘截止），兩手空空輕鬆逛中環。"
         },
         {
           time: "12:30–14:00",
-          title: "午餐：都爹利會館 或 家全七福酒家",
-          category: "粵菜點心",
+          title: "午餐：中環輕食咖啡／或 都爹利會館粵菜（彈性視胃口）",
+          category: "彈性午餐",
           catClass: "food",
           mapId: "duddells",
-          details: "品嚐米其林精緻手工粵式點心與脆皮乳豬，為 4 天 3 夜港島美食健行之旅畫下句點。"
+          details: "若早上在六安居已吃飽點心，可於 ifc／中環輕鬆喝咖啡或吃碗燒味雲吞麵；若早上睡晚未去六安居，則可享用都爹利會館或家全七福精緻粵點，為旅程畫下句點。"
         },
         {
           time: "14:00–14:30",
           title: "機場快綫（香港站 ➔ 赤鱲角機場）",
           category: "交通",
           catClass: "transit",
-          details: "自香港站搭乘機場快綫，車程約 24 分鐘直達香港國際機場。"
+          details: "自香港站搭乘機場快綫，車程約 24 分鐘直達香港國際機場（註：若未於香港站預辦登機，香港航空機場報到櫃檯位於新二號客運大樓 T2）。"
         },
         {
           time: "16:30–18:20",
@@ -257,12 +281,23 @@ const MAP_LOCATIONS = [
     id: "big-jj",
     name: "珍姐海鮮火鍋飯店 (BIG JJ)",
     layer: "red",
-    layerLabel: "已確認訂位 · Day 3 晚餐",
+    layerLabel: "已確認訂位 · Day 3 20:00",
     symbol: "鍋",
     lat: 22.2815,
     lng: 114.1592,
-    desc: "中環遮打道 10 號太子大廈地庫｜12/26 20:00 4 位 inline 已確認訂位（已預訂胡椒豬骨蜆煲、封門柳）",
+    desc: "中環遮打道 10 號太子大廈地庫｜12/26 20:00 4 位 inline 已確認（中環 7 號碼頭下船走天橋 10 分鐘直達）",
     query: "Big+JJ+Seafood+Hotpot+Prince's+Building+Central+Hong+Kong"
+  },
+  {
+    id: "london-rest",
+    name: "倫敦大酒樓（旺角）",
+    layer: "red",
+    layerLabel: "老字號推車飲茶 · Day 3 午茶",
+    symbol: "倫",
+    lat: 22.3177,
+    lng: 114.1696,
+    desc: "旺角彌敦道 612 號好望角大廈（旺角站 E2 出口）｜傳統推車飲茶，必點限量原個椰皇燕窩燉鮮奶、錦鹵雲吞",
+    query: "London+Restaurant+612+Nathan+Road+Mong+Kok+Hong+Kong"
   },
   {
     id: "yat-lok",
@@ -277,13 +312,13 @@ const MAP_LOCATIONS = [
   },
   {
     id: "duddells",
-    name: "都爹利會館 ／ 家全七福",
+    name: "都爹利會館 ／ 中環彈性午餐",
     layer: "red",
-    layerLabel: "重點名店 · Day 4 午餐",
+    layerLabel: "重點名店 · Day 4 彈性午餐",
     symbol: "點",
     lat: 22.2800,
     lng: 114.1574,
-    desc: "中環都爹利街 1 號｜香港站預辦登機後步行即達，精緻手工點心與脆皮乳豬",
+    desc: "中環都爹利街 1 號｜香港站預辦登機後步行即達，視早茶飽足度彈性選擇輕食或精緻粵菜",
     query: "Duddell's+1+Duddell+Street+Central+Hong+Kong"
   },
 
@@ -298,6 +333,39 @@ const MAP_LOCATIONS = [
     lng: 114.1518,
     desc: "上環德輔道中 249-253 號東寧大廈（上環站 B 出口）｜2026 搬遷新址，手推點心車早茶；斜對面步行 1 分鐘即達安記海味",
     query: "Lin+Heung+Lau+Tung+Ning+Building+249-253+Des+Voeux+Road+Central+Sheung+Wan+Hong+Kong"
+  },
+  {
+    id: "luk-on-kui",
+    name: "六安居（原蓮香居）",
+    layer: "blue",
+    layerLabel: "在地推薦早茶 · Day 4 早市",
+    symbol: "六",
+    lat: 22.2877,
+    lng: 114.1465,
+    desc: "上環德輔道西 40-50 號 2-3 樓｜06:00 開門免加一，傳統點心推車逐桌停靠，吃完門口搭叮叮車直達春秧街",
+    query: "Luk+On+Kui+40-50+Des+Voeux+Road+West+Sheung+Wan+Hong+Kong"
+  },
+  {
+    id: "boundary-books",
+    name: "界限書店 Boundary Bookstore",
+    layer: "blue",
+    layerLabel: "獨立書店 · Day 3 下午",
+    symbol: "書",
+    lat: 22.3193,
+    lng: 114.1694,
+    desc: "旺角亞皆老街 16 號旺角商業大廈 20 樓 A 室｜倫敦大酒樓步行 3 分鐘，週五至日 13:00–22:00 營業",
+    query: "Boundary+Bookstore+Mongkok+Commercial+Centre+16+Argyle+Street+Mong+Kok+Hong+Kong"
+  },
+  {
+    id: "star-ferry",
+    name: "尖沙咀天星碼頭（夜渡維港至中環）",
+    layer: "blue",
+    layerLabel: "維港夜景 · Day 3 傍晚",
+    symbol: "船",
+    lat: 22.2938,
+    lng: 114.1688,
+    desc: "尖沙咀海濱鐘樓旁｜19:25 前搭天星小輪上層甲板（HK$6.5）約 9 分鐘至中環 7 號碼頭，走天橋 10 分鐘直通太子大廈珍姐火鍋",
+    query: "Tsim+Sha+Tsui+Star+Ferry+Pier+Hong+Kong"
   },
   {
     id: "tai-kwun",
@@ -333,17 +401,6 @@ const MAP_LOCATIONS = [
     query: "Man+Mo+Temple+Hollywood+Road+Sheung+Wan+Hong+Kong"
   },
   {
-    id: "kennedy-town",
-    name: "堅尼地城 卑路乍灣海濱長廊",
-    layer: "blue",
-    layerLabel: "維港夕陽 · Day 3 下午",
-    symbol: "夕",
-    lat: 22.2847,
-    lng: 114.1281,
-    desc: "堅尼地城城西道海旁｜搭雙層叮叮車至港島西端，飽覽無遮蔽維港日落",
-    query: "Belcher+Bay+Promenade+Kennedy+Town+Hong+Kong"
-  },
-  {
     id: "chun-yeung",
     name: "北角春秧街露天市場",
     layer: "blue",
@@ -351,16 +408,27 @@ const MAP_LOCATIONS = [
     symbol: "叮",
     lat: 22.2916,
     lng: 114.2001,
-    desc: "北角春秧街｜雙層叮叮車穿過傳統露天菜市場奇景，順嚐北角雞蛋仔",
+    desc: "北角春秧街｜自上環六安居搭雙層叮叮車穿過傳統露天菜市場奇景，順嚐北角雞蛋仔",
     query: "Chun+Yeung+Street+North+Point+Hong+Kong"
   },
 
   // 綠色：健行自然路線 (green)
   {
+    id: "bowen-road",
+    name: "寶雲道健身徑（半山天際線步道）",
+    layer: "green",
+    layerLabel: "實走健行 · Day 3 上午",
+    symbol: "B",
+    lat: 22.2725,
+    lng: 114.1695,
+    desc: "金鐘／灣仔半山｜飯店後方出發，全長 3km 平坦無階梯，約 1 小時眺望中環灣仔天際線",
+    query: "Bowen+Road+Fitness+Trail+Hong+Kong"
+  },
+  {
     id: "dragons-back",
     name: "龍脊遠足徑（土地灣登山口）",
     layer: "green",
-    layerLabel: "健行首選 A · Day 3 上午",
+    layerLabel: "山海備存路線 · 石澳半島",
     symbol: "A",
     lat: 22.2286,
     lng: 114.2389,
@@ -371,7 +439,7 @@ const MAP_LOCATIONS = [
     id: "shek-o-peak",
     name: "龍脊觀景台（打爛埕頂山 284m）",
     layer: "green",
-    layerLabel: "健行首選 A · 稜線制高點",
+    layerLabel: "山海備存路線 · 稜線制高點",
     symbol: "峰",
     lat: 22.2356,
     lng: 114.2432,
@@ -382,23 +450,12 @@ const MAP_LOCATIONS = [
     id: "shek-o",
     name: "大浪灣終點 ／ 石澳海灘",
     layer: "green",
-    layerLabel: "健行終點 · Day 3 午餐休整",
+    layerLabel: "山海備存路線 · 終點海灘",
     symbol: "灣",
     lat: 22.2448,
     lng: 114.2476,
-    desc: "大浪灣道｜可叫 Uber / HKTaxi 或搭 9 號巴士・紅色小巴返筲箕灣，或順遊石澳午餐",
+    desc: "大浪灣道｜可叫 Uber / HKTaxi 或搭 9 號巴士・紅色小巴返筲箕灣",
     query: "Big+Wave+Bay+Beach+Shek+O+Hong+Kong"
-  },
-  {
-    id: "bowen-road",
-    name: "寶雲道健身徑（市區輕鬆備案）",
-    layer: "green",
-    layerLabel: "健行備案 B · Day 3 彈性替代",
-    symbol: "B",
-    lat: 22.2725,
-    lng: 114.1695,
-    desc: "金鐘／灣仔半山｜飯店後方出發，全長 3km 平坦無階梯，約 1 小時眺望中環灣仔天際線",
-    query: "Bowen+Road+Fitness+Trail+Hong+Kong"
   },
   {
     id: "hk-park",
